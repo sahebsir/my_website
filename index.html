@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Saheb Sir JEE maths</title>
+<meta name="description" content="JEE maths with Saheb Sir: chapter-wise problems with full solutions, a timed practice test and formula sheets for JEE Main and Advanced.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=STIX+Two+Text:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1230);--ink:light-dark(#141b3c,#eef0fb);--soft:light-dark(#4b5378,#b3badb);--line:light-dark(#c9d0ee,#333d70);--blue:#2438b0;--link:light-dark(#2438b0,#aab6ff);--pink:light-dark(#ffdfe5,#4a2140);--red:light-dark(#c9183f,#ff8ba1);--ok:light-dark(#10693f,#7fdcac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(27px,3.4vw,38px)}h3{font-size:21px;line-height:1.25}
+p{margin:0;max-width:66ch}a{color:var(--link)}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.blue{background:var(--blue);color:#fff}.blue a:not(.btn){color:#fff}.pink{background:var(--pink)}
+.draft{background:var(--pink);font-size:15px;padding:8px max(5vw,16px)}.draft p{max-width:1180px;margin:auto}
+header{background:var(--blue);color:#fff;padding:12px max(5vw,16px) 0}
+header .in{display:flex;flex-wrap:wrap;gap:0 32px;align-items:center;justify-content:space-between}
+.brand{font:600 23px/1.2 "STIX Two Text",Georgia,serif;color:#fff;text-decoration:none;padding:8px 0}
+nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:11px 0;border-bottom:3px solid transparent}nav a:hover,nav a[aria-current]{border-color:#fff}
+.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 20px;border:2px solid var(--blue);border-radius:4px;background:var(--blue);color:#fff;font:500 17px/1.3 Hind,sans-serif;text-decoration:none;cursor:pointer}
+.blue .btn{background:#fff;color:#2438b0;border-color:#fff}.blue .btn.alt{background:none;color:#fff}
+.btn.alt{background:none;color:var(--link);border-color:currentColor}
+:focus-visible{outline:3px solid #ff8ba1;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.stackv{display:grid;gap:18px;align-content:start}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:19px}
+#fig{width:100%;display:block;max-height:66vh}#fig text{font:500 .36px "STIX Two Text",serif;fill:#fff}
+#P{cursor:grab;touch-action:none}
+input[type=range]{width:100%;height:44px;accent-color:#fff;margin:0}
+.cap{font-size:16px!important}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.tiles a{color:inherit;text-decoration:none;padding:20px 16px 22px 0;border-bottom:1px solid var(--line);display:grid;gap:4px;align-content:start}
+.tiles a:hover h3{text-decoration:underline}.tiles span,.soft{color:var(--soft)}
+.units{columns:2;column-gap:48px;padding:0;margin:0;list-style:none}
+.units button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:46px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;padding:8px 0}.units li{break-inside:avoid}.units button:hover{color:var(--link)}
+.todo{border:2px dashed var(--red);border-radius:4px;padding:10px 14px;display:inline-block;font-size:16px}
+.blue .todo{border-color:#ffb9c6}
+.q{border-top:2px solid var(--ink);padding:20px 0 28px;display:grid;gap:14px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--soft)}
+.qt{font-size:18px;max-width:none}.katex{font-size:1.1em}.fx{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{min-height:52px;padding:8px 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.opts button:hover:enabled{border-color:var(--link)}.opts button:disabled{cursor:default}
+.opts .sel{border-color:var(--link);box-shadow:inset 0 0 0 1.5px var(--link)}
+.opts .yes{border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}.opts .no{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.sol{border-top:1px solid var(--line);padding-top:14px;max-width:none;line-height:1.9}.good{color:var(--ok);font-weight:600}.bad{color:var(--red);font-weight:600}
+input[type=text],select{min-height:46px;font:inherit;padding:8px 12px;border:1.5px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink);max-width:100%}
+label{display:grid;gap:4px;font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:24px 0}
+.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:36px 48px;margin-top:32px}
+.sheets dl{margin:12px 0 0;border-top:2px solid var(--ink)}.sheets dl div{border-bottom:1px solid var(--line);padding:10px 0}dt{color:var(--soft);font-size:15px}dd{margin:0}
+#bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:10px 0;margin-bottom:20px}
+#clock{font:600 28px/1 "STIX Two Text",serif;font-variant-numeric:tabular-nums}.score{font:600 clamp(48px,9vw,84px)/1 "STIX Two Text",serif}
+.list{list-style:none;margin:14px 0 0;padding:0;border-top:2px solid var(--ink)}.list li{padding:14px 0;border-bottom:1px solid var(--line)}
+[hidden],.live .todo,.live .draft{display:none!important}
+.two:has(>[hidden]){grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.units{columns:1}#fig{max-height:none}}
+@media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="draft"><p>Draft. Dashed boxes mark details that still have to come from Saheb.</p></div>
+<header><div class="in"><a class="brand" href="#home">Saheb Sir</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#question-bank">Question bank</a><a href="#practice-test">Practice test</a><a href="#formula-sheets">Formula sheets</a><a href="#resources">Resources</a><a href="#about">About</a></nav></div></header>
+<main>
+<div data-v="home">
+<section class="band blue"><div class="in hero"><div class="stackv"><h1>JEE maths with Saheb Sir</h1>
+<p>Chapter-wise problems with full solutions, formula sheets and a timed test for JEE Main and Advanced.</p>
+<div class="row"><a class="btn" href="#question-bank">Open the question bank</a><a class="btn alt" href="#practice-test">Take a timed test</a></div></div>
+<div><svg id="fig" viewBox="-2.3 -4.9 8.6 9.8" role="img" aria-label="Parabola with a focal chord PQ. The tangents at P and Q meet at a right angle on the directrix."></svg>
+<label class="cap" for="tp">Drag P along the parabola. The tangents at the two ends of a focal chord always meet at 90° on the directrix.<input type="range" id="tp" min="0.46" max="2.17" step="0.01" value="1.7"></label></div></div></section>
+<section class="band"><div class="in two"><div class="stackv"><h2>Problem of the day</h2><div id="potd"></div></div>
+<div class="stackv"><h2>Notices</h2><div id="notices"></div></div></div></section>
+<section class="band pink"><div class="in stackv"><h2>Study material</h2><div class="tiles">
+<a href="#assignments"><h3>Assignments</h3><span>Chapter-wise practice sheets</span></a><a href="#papers"><h3>Exam papers</h3><span>Past JEE Main and Advanced papers</span></a><a href="#lectures"><h3>Lectures</h3><span>Video lessons by chapter</span></a>
+<a href="#books"><h3>Books</h3><span>What to read, and for what</span></a><a href="#practice-test"><h3>Practice test</h3><span>10 questions in 25 minutes</span></a><a href="#formula-sheets"><h3>Formula sheets</h3><span>Quick revision before a test</span></a></div></div></section>
+<section class="band"><div class="in stackv"><h2>Practise by chapter</h2><p class="soft">The 14 mathematics units of the JEE Main syllabus.</p><ul class="units" id="units"></ul></div></section>
+</div>
+<div data-v="question-bank" hidden><section class="band"><div class="in"><h2>Question bank</h2>
+<div class="filters"><label for="fu">Chapter<select id="fu"></select></label><label for="fl">Level<select id="fl"><option value="">All levels</option><option>Main</option><option>Advanced</option></select></label><p id="count" class="soft" role="status"></p><button class="btn alt" id="clear">Clear my answers</button></div><div id="qs"></div></div></section></div>
+<div data-v="practice-test" hidden><section class="band"><div class="in" id="test"></div></section></div>
+<div data-v="formula-sheets" hidden><section class="band"><div class="in"><h2>Formula sheets</h2><div class="sheets" id="sheets"></div></div></section></div>
+<div data-v="resources" hidden><section class="band"><div class="in stackv"><h2>Resources</h2></div></section>
+<section class="band pink" id="s-assignments"><div class="in two"><div class="stackv"><h3>Assignments</h3><p>Until the PDF sheets are up, every chapter in the question bank works as a short assignment.</p><div><a class="btn" href="#question-bank">Go to the question bank</a></div></div><div id="assignments"></div></div></section>
+<section class="band" id="s-lectures"><div class="in two"><div class="stackv"><h3>Lectures</h3><p>Video lessons, grouped by chapter.</p></div><div id="lectures"></div></div></section>
+<section class="band pink" id="s-papers"><div class="in two"><div class="stackv"><h3>Exam papers</h3><p>Past papers are best taken from the official exam websites.</p></div><ul class="list"><li><a href="https://jeeadv.ac.in/">JEE Advanced official website</a><br>Exam notices and past papers</li><li><a href="https://jeemain.nta.nic.in/">JEE Main official website</a><br>Notices, syllabus and papers from NTA</li></ul></div></section>
+<section class="band" id="s-books"><div class="in two"><div class="stackv"><h3>Books</h3><p>A suggested starting list.</p><p class="todo">Saheb to confirm or change these books</p></div><ul class="list"><li><b>NCERT Mathematics, Classes 11 and 12</b><br>Read first, for definitions and standard examples. Free at <a href="https://ncert.nic.in/">ncert.nic.in</a></li><li><b>Plane Trigonometry</b>, S. L. Loney<br>Identities, equations and properties of triangles</li><li><b>The Elements of Coordinate Geometry</b>, S. L. Loney<br>Straight lines, circles and conics</li><li><b>Higher Algebra</b>, Hall and Knight<br>Quadratics, series, and permutations and combinations</li></ul></div></section></div>
+<div data-v="about" hidden><section class="band"><div class="in two"><div class="stackv"><h2>About Saheb Sir</h2><p>Saheb Navghare teaches mathematics to students preparing for JEE.</p><div id="bio"></div><div id="teaching"></div></div>
+<div class="stackv"><h2>Classes</h2><div id="classes"></div><div id="photo"><p class="todo">To add: a photo of Saheb</p></div></div></div></section></div>
+</main>
+<footer class="band blue"><div class="in two"><div class="stackv"><h2>Stuck on a problem?</h2><p>Send the question and your attempt.</p></div><div class="row" id="contact"></div></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="content.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const K=s=>window.katex?katex.renderToString(s,{throwOnError:false}):esc(s);
+const tx=s=>s.split('$').map((p,i)=>i%2?K(p):esc(p)).join('');
+const todo=t=>`<p class="todo">To add: ${t}</p>`,safe=u=>/^https:\/\//.test(u)?esc(u):'#home';
+const blank=()=>({ans:{},open:{},draft:{},unit:'',level:'',test:null});
+let S=blank();const KEY='jee-maths-v1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const byId=id=>QUESTIONS.find(q=>q.id===id);
+const right=(q,a)=>q.o?a===q.a:a!=null&&String(a).trim()!==''&&Number(a)===q.a;
+const has=a=>a!=null&&String(a).trim()!=='';
+const key=q=>q.o?q.o[q.a]:'$'+q.a+'$';
+
+// p: prefix that keeps ids unique; mode: 'learn' shows the result at once, 'test' only stores, 'review' is locked
+function card(q,p,mode,n){
+  const t=S.test,a=mode==='learn'?S.ans[q.id]:t.ans[q.id],done=mode==='review'||mode==='learn'&&has(a),show=mode==='review'||mode==='learn'&&S.open[q.id];
+  const opts=q.o?`<div class="opts">${q.o.map((o,i)=>`<button data-act="pick" data-i="${i}" ${done?'disabled':`aria-pressed="${a===i}"`} class="${done?(i===q.a?'yes':i===a?'no':''):a===i?'sel':''}">${tx(o)}</button>`).join('')}</div>`
+   :`<div class="row"><label for="${p+q.id}">Numerical answer<input type="text" inputmode="decimal" autocomplete="off" id="${p+q.id}" value="${esc(has(a)?a:S.draft[q.id]||'')}" ${done?'disabled':''} size="10"></label>${mode==='learn'&&!done?'<button class="btn" data-act="check" style="align-self:end">Check</button>':''}</div>`;
+  const res=done?`<p class="${right(q,a)?'good':'bad'}">${right(q,a)?'Correct':has(a)?'Not correct. The answer is '+tx(key(q)):'Not attempted. The answer is '+tx(key(q))}</p>`:'';
+  return `<article class="q" data-q="${q.id}" data-p="${p}" data-m="${mode}"><div class="meta"><span>${n?'Question '+n:esc(UNITS[q.u])}</span><span>${n?esc(UNITS[q.u]):q.l+' level'}</span></div><p class="qt">${tx(q.q)}</p>${opts}<div role="status">${res}</div>${mode==='learn'?`<div class="row"><button class="btn alt" data-act="sol" aria-expanded="${!!show}">${show?'Hide':'Show'} solution</button>${done?'<button class="btn alt" data-act="retry">Try again</button>':''}</div>`:''}${show?`<p class="sol">${tx(q.s)}</p>`:''}</article>`}
+
+const day=()=>{const d=new Date;return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const potd=()=>$('potd').innerHTML=card(QUESTIONS[day()%QUESTIONS.length],'d-','learn');
+function bank(){
+  $('fu').value=S.unit;$('fl').value=S.level;
+  const l=QUESTIONS.filter(q=>(S.unit===''||q.u===+S.unit)&&(!S.level||q.l===S.level));
+  $('count').textContent=`${l.length} question${l.length===1?'':'s'}, ${l.filter(q=>has(S.ans[q.id])).length} attempted`;
+  $('qs').innerHTML=l.map(q=>card(q,'b-','learn')).join('')||'<p>No questions match both filters yet. Choose another level or chapter.</p>'}
+
+const tq=TEST.ids.map(byId),max=tq.length*4;let sure=false;
+function finish(){S.test.done=true;save();test();if(view==='practice-test')scrollTo(0,0)}
+function test(){
+  const t=S.test,el=$('test');sure=false;
+  if(!t){el.innerHTML=`<div class="two"><div class="stackv"><h2>Practice test</h2><p>A short mixed test: ${tq.filter(q=>q.o).length} multiple choice and ${tq.filter(q=>!q.o).length} numerical questions in ${TEST.minutes} minutes.</p><div><button class="btn" data-act="start">Start the test</button></div></div><ul class="list"><li>Correct answer: <b>+4</b></li><li>Wrong answer: <b>−1</b></li><li>Not attempted: <b>0</b></li><li>You can change answers until you submit. The clock keeps running if you leave the page.</li></ul></div>`;return}
+  if(!t.done){el.innerHTML=`<h2>Practice test</h2><div id="bar"><span id="clock" role="timer"></span><span id="left"></span><button class="btn" data-act="submit">Submit test</button></div>${tq.map((q,i)=>card(q,'t-','test',i+1)).join('')}<button class="btn" data-act="submit">Submit test</button>`;left();tick();return}
+  const c=tq.filter(q=>right(q,t.ans[q.id])).length,w=tq.filter(q=>has(t.ans[q.id])).length-c;
+  el.innerHTML=`<div class="stackv" style="margin-bottom:32px"><h2>Your score</h2><div class="score">${4*c-w} / ${max}</div><p>${c} correct, ${w} wrong, ${tq.length-c-w} not attempted.</p><div><button class="btn" data-act="again">Take it again</button></div></div>${tq.map((q,i)=>card(q,'t-','review',i+1)).join('')}`}
+const left=()=>{const e=$('left');if(e)e.textContent=`${tq.filter(q=>has(S.test.ans[q.id])).length} of ${tq.length} answered`};
+function tick(){const t=S.test;if(!t||t.done)return;const s=Math.ceil((t.end-Date.now())/1e3);if(s<=0)return finish();const c=$('clock');if(c)c.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,c=b.closest('.q');
+  if(act==='unit'){S.unit=b.dataset.u;S.level='';save();bank();location.hash='question-bank';return}
+  if(act==='start'){S.test={ans:{},end:Date.now()+TEST.minutes*6e4,done:false};save();return test()}
+  if(act==='again'){S.test=null;save();test();return scrollTo(0,0)}
+  if(act==='submit'){const m=tq.filter(q=>!has(S.test.ans[q.id])).length;if(m&&!sure){sure=true;b.textContent=`Submit with ${m} unanswered?`;return}return finish()}
+  const q=byId(c.dataset.q),m=c.dataset.m;
+  if(m==='test'){S.test.ans[q.id]=S.test.ans[q.id]===+b.dataset.i?null:+b.dataset.i;save();left();c.querySelectorAll('.opts button').forEach((x,i)=>{const on=S.test.ans[q.id]===i;x.className=on?'sel':'';x.setAttribute('aria-pressed',on)});return}
+  if(act==='pick')S.ans[q.id]=+b.dataset.i;
+  if(act==='check'){const v=$(c.dataset.p+q.id).value.trim();if(v===''||isNaN(v)){c.querySelector('[role=status]').textContent='Enter a number first.';return}S.ans[q.id]=v}
+  if(act==='sol')S.open[q.id]=!S.open[q.id];
+  if(act==='retry'){delete S.ans[q.id];delete S.open[q.id];delete S.draft[q.id]}
+  save();const p=c.dataset.p;potd();bank();
+  document.querySelector(`[data-p="${p}"][data-q="${q.id}"] [data-act="sol"]`)?.focus({preventScroll:true})});
+document.addEventListener('input',e=>{const c=e.target.closest('.q');if(!c)return;const id=c.dataset.q;if(c.dataset.m==='test'){S.test.ans[id]=e.target.value;left()}else S.draft[id]=e.target.value;save()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.q input'))e.target.closest('.q').querySelector('[data-act=check]')?.click()});
+$('fu').innerHTML='<option value="">All chapters</option>'+UNITS.map((u,i)=>`<option value="${i}">${esc(u)}</option>`).join('');
+$('fu').onchange=e=>{S.unit=e.target.value;save();bank()};$('fl').onchange=e=>{S.level=e.target.value;save();bank()};
+$('clear').onclick=()=>{S.ans={};S.open={};S.draft={};save();bank();potd()};
+
+$('units').innerHTML=UNITS.map((u,i)=>`<li><button data-act="unit" data-u="${i}"><span>${esc(u)}</span><span class="soft">${QUESTIONS.filter(q=>q.u===i).length}</span></button></li>`).join('');
+$('sheets').innerHTML=FORMULAS.map(([h,l])=>`<section><h3>${tx(h)}</h3><dl>${l.map(([n,f])=>`<div><dt>${tx(n)}</dt><dd class="fx">${K(f)}</dd></div>`).join('')}</dl></section>`).join('');
+const links=(l,t)=>l.length?`<ul class="list">${l.map(x=>`<li><a href="${safe(x.url)}">${esc(x.title)}</a><br>${esc(x.unit)}</li>`).join('')}</ul>`:todo(t);
+$('assignments').innerHTML=links(SITE.assignments,'assignment PDFs');$('lectures').innerHTML=links(SITE.lectures,'lecture video links');
+$('notices').innerHTML=SITE.notices.length?`<ul class="list">${SITE.notices.map(n=>`<li><b>${esc(n.date)}</b><br>${esc(n.text)}</li>`).join('')}</ul>`:todo('batch dates, test dates or new uploads');
+for(const [k,t] of [['bio','a short introduction'],['teaching','qualifications and teaching experience'],['classes','where and when classes run']])$(k).innerHTML=SITE[k]?`<p>${esc(SITE[k])}</p>`:todo(t);
+const wa=SITE.whatsapp.replace(/\D/g,'');
+$('contact').innerHTML=(wa?`<a class="btn" href="https://wa.me/${wa}">WhatsApp +${wa}</a>`:todo('WhatsApp number'))+(SITE.youtube?`<a class="btn" href="${safe(SITE.youtube)}">YouTube channel</a>`:todo('YouTube channel'))+(SITE.email?`<a class="btn alt" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`:todo('email address'));
+
+// With draft set to false in content.js, sections that are still empty are hidden from visitors.
+if(!SITE.draft){
+  document.body.classList.add('live');
+  const hide=(on,el)=>{if(on)el.hidden=true};
+  hide(!SITE.notices.length,$('notices').parentNode);
+  hide(!SITE.assignments.length,$('assignments'));
+  hide(!SITE.lectures.length,$('s-lectures'));hide(!SITE.lectures.length,document.querySelector('.tiles a[href="#lectures"]'));
+  hide(!SITE.classes,$('classes').parentNode);
+  hide(!wa&&!SITE.youtube&&!SITE.email,document.querySelector('footer'))}
+
+// Hero figure: y² = 4x, P(t², 2t), Q(1/t², -2/t); tangents meet at (-1, t - 1/t). SVG y is flipped.
+const fig=$('fig');
+function draw(t){
+  const P=[t*t,-2*t],Q=[1/t/t,2/t],R=[-1,1/t-t],u=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]);return[(b[0]-a[0])/d*.34,(b[1]-a[1])/d*.34]},p=u(R,P),q=u(R,Q);
+  let g='';for(let i=-2;i<=6;i++)g+=`M${i} -4.9V4.9`;for(let i=-4;i<=4;i++)g+=`M-2.3 ${i}H6.3`;
+  let c='';for(let y=-4.9;y<=4.91;y+=.1)c+=`${c?'L':'M'}${(y*y/4).toFixed(3)} ${y.toFixed(2)}`;
+  const ln=(a,b,s)=>`<path d="M${a}L${b}" ${s}/>`,dot=a=>`<circle cx="${a[0]}" cy="${a[1]}" r=".11" fill="#fff"/>`;
+  fig.innerHTML=`<g fill="none" stroke="#fff"><path d="${g}" stroke-width=".015" opacity=".28"/><path d="M-2.3 0H6.3M0 -4.9V4.9" stroke-width=".03" opacity=".6"/><path d="M-1 -4.9V4.9" stroke-width=".04" stroke-dasharray=".18 .14"/><path d="${c}L6.0 4.9L6.0 -4.9Z" fill="#fff" fill-opacity=".1" stroke="none"/><path d="${c}" stroke-width=".09"/>${ln(P,Q,'stroke-width=".05"')}</g>
+  <g fill="none" stroke="#ffb0bf" stroke-width=".07">${ln(R,P,'')}${ln(R,Q,'')}<path d="M${R[0]+p[0]} ${R[1]+p[1]}l${q}l${-p[0]} ${-p[1]}" stroke-width=".05"/></g>
+  ${dot([1,0])}${dot(Q)}${dot(R)}<g id="P"><circle cx="${P[0]}" cy="${P[1]}" r=".6" fill="transparent"/><circle cx="${P[0]}" cy="${P[1]}" r=".22" fill="#ffb0bf" stroke="#fff" stroke-width=".06"/></g>
+  <text x="${P[0]+.35}" y="${P[1]+.42}">P</text><text x="${Q[0]+.36}" y="${Q[1]+.14}">Q</text><text x="1.2" y=".42">Focus</text><text x="-1.7" y="${R[1]+.1}">90°</text><text transform="translate(-1.15 4.6) rotate(-90)">Directrix</text>`}
+const tp=$('tp');tp.oninput=()=>draw(+tp.value);
+let drag=false;const move=e=>{const m=fig.getScreenCTM().inverse(),y=new DOMPoint(e.clientX,e.clientY).matrixTransform(m).y;tp.value=-y/2;draw(+tp.value)};
+fig.addEventListener('pointerdown',e=>{if(e.target.closest('#P')){drag=true;e.preventDefault()}});
+addEventListener('pointermove',e=>{if(drag)move(e)});for(const x of['pointerup','pointercancel'])addEventListener(x,()=>drag=false);
+fig.addEventListener('touchstart',e=>{if(e.target.closest('#P'))e.preventDefault()},{passive:false});
+
+let view='home';
+function route(){
+  const h=location.hash.slice(1),sub=$('s-'+h),v=sub?'resources':document.querySelector(`[data-v="${CSS.escape(h)}"]`)?h:'home';view=v;
+  document.querySelectorAll('[data-v]').forEach(x=>x.hidden=x.dataset.v!==v);
+  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+v){a.setAttribute('aria-current','page');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-60}else a.removeAttribute('aria-current')});
+  sub?sub.scrollIntoView():scrollTo(0,0)}
+addEventListener('hashchange',route);
+function start(d){
+  try{d=d||JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(d&&typeof d==='object')S={...blank(),...d};
+  potd();bank();test();draw(+tp.value);route();setInterval(tick,500)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
