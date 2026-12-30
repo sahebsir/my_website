@@ -2,7 +2,7 @@
 // Leave a detail empty ("") and the site shows a dashed "To add" box in its place.
 const SITE = {
   draft: false,    // false hides the draft notice, the dashed boxes and empty sections
-  youtube: "",    // full channel link, e.g. https://www.youtube.com/@yourchannel
+  youtube: "https://www.youtube.com/channel/UCNGkEjcONdALeyiW7ARn48g",    // full channel link, e.g. https://www.youtube.com/@yourchannel
   whatsapp: "",   // number with country code, digits only
   email: "",
   bio: "",        // two or three sentences for the About page

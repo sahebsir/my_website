@@ -173,7 +173,9 @@ if(!SITE.draft){
   hide(!SITE.assignments.length,$('assignments'));
   hide(!SITE.lectures.length,$('s-lectures'));hide(!SITE.lectures.length,document.querySelector('.tiles a[href="#lectures"]'));
   hide(!SITE.classes,$('classes').parentNode);
-  hide(!wa&&!SITE.youtube&&!SITE.email,document.querySelector('footer'))}
+  const f=document.querySelector('footer');hide(!wa&&!SITE.youtube&&!SITE.email,f);
+  // With only a YouTube link there is nowhere to send a question, so the footer invites visitors to watch instead.
+  if(!wa&&!SITE.email){f.querySelector('h2').textContent='Learn on YouTube';f.querySelector('p').textContent='Maths lectures and problem solving with Saheb Sir.'}}
 
 // Hero figure: y² = 4x, P(t², 2t), Q(1/t², -2/t); tangents meet at (-1, t - 1/t). SVG y is flipped.
 const fig=$('fig');
