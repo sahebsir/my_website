@@ -6,7 +6,17 @@ const SITE = {
   whatsapp: "",   // number with country code, digits only
   email: "",
   bio: "",        // two or three sentences for the About page
-  teaching: "",   // qualifications and teaching experience
+  qualifications: [
+    "MSc (Mathematics)",
+    "M.Tech (Math and Computing) from IIT Madras",
+    "GATE AIR 50",
+    "SET/NET qualified",
+    "MTTS alumni"
+  ],
+  experience: [   // past and present teaching posts
+    "Ex-faculty, SGGS IE&T, Nanded (Government Autonomous)",
+    "Ex-faculty, School of Mathematical Sciences, SRTM University, Nanded"
+  ],
   classes: "",    // where and when you teach, online or offline
   notices: [],    // { date: "5 Jan 2027", text: "..." }
   lectures: [],   // { unit: "Limits", title: "...", url: "https://..." }
