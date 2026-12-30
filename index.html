@@ -58,9 +58,10 @@ label{display:grid;gap:4px;font-size:15px}
 #bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:10px 0;margin-bottom:20px}
 #clock{font:600 28px/1 "STIX Two Text",serif;font-variant-numeric:tabular-nums}.score{font:600 clamp(48px,9vw,84px)/1 "STIX Two Text",serif}
 .list{list-style:none;margin:14px 0 0;padding:0;border-top:2px solid var(--ink)}.list li{padding:14px 0;border-bottom:1px solid var(--line)}
+#photo img{display:block;width:100%;max-width:400px;height:auto;border-radius:4px}
 [hidden],.live .todo,.live .draft{display:none!important}
 .two:has(>[hidden]){grid-template-columns:minmax(0,1fr)}
-@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.units{columns:1}#fig{max-height:none}}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#side{order:-1}#photo img{max-width:260px}.units{columns:1}#fig{max-height:none}}
 @media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <div class="draft"><p>Draft. Dashed boxes mark details that still have to come from Saheb.</p></div>
@@ -90,7 +91,7 @@ label{display:grid;gap:4px;font-size:15px}
 <section class="band pink" id="s-papers"><div class="in two"><div class="stackv"><h3>Exam papers</h3><p>Past papers are best taken from the official exam websites.</p></div><ul class="list"><li><a href="https://jeeadv.ac.in/">JEE Advanced official website</a><br>Exam notices and past papers</li><li><a href="https://jeemain.nta.nic.in/">JEE Main official website</a><br>Notices, syllabus and papers from NTA</li></ul></div></section>
 <section class="band" id="s-books"><div class="in two"><div class="stackv"><h3>Books</h3><p>A suggested starting list.</p><p class="todo">Saheb to confirm or change these books</p></div><ul class="list"><li><b>NCERT Mathematics, Classes 11 and 12</b><br>Read first, for definitions and standard examples. Free at <a href="https://ncert.nic.in/">ncert.nic.in</a></li><li><b>Plane Trigonometry</b>, S. L. Loney<br>Identities, equations and properties of triangles</li><li><b>The Elements of Coordinate Geometry</b>, S. L. Loney<br>Straight lines, circles and conics</li><li><b>Higher Algebra</b>, Hall and Knight<br>Quadratics, series, and permutations and combinations</li></ul></div></section></div>
 <div data-v="about" hidden><section class="band"><div class="in two"><div class="stackv"><h2>About Saheb Sir</h2><p>Saheb Navghare teaches mathematics to students preparing for JEE.</p><div id="bio"></div><div id="qualifications"></div><div id="experience"></div></div>
-<div class="stackv"><h2>Classes</h2><div id="classes"></div><div id="photo"><p class="todo">To add: a photo of Saheb</p></div></div></div></section></div>
+<div class="stackv" id="side"><div id="photo"></div><div class="stackv"><h2>Classes</h2><div id="classes"></div></div></div></div></section></div>
 </main>
 <footer class="band blue"><div class="in two"><div class="stackv"><h2>Stuck on a problem?</h2><p>Send the question and your attempt.</p></div><div class="row" id="contact"></div></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -163,6 +164,7 @@ $('assignments').innerHTML=links(SITE.assignments,'assignment PDFs');$('lectures
 $('notices').innerHTML=SITE.notices.length?`<ul class="list">${SITE.notices.map(n=>`<li><b>${esc(n.date)}</b><br>${esc(n.text)}</li>`).join('')}</ul>`:todo('batch dates, test dates or new uploads');
 for(const [k,t] of [['bio','a short introduction'],['classes','where and when classes run']])$(k).innerHTML=SITE[k]?`<p>${esc(SITE[k])}</p>`:todo(t);
 for(const [k,h] of [['qualifications','Qualifications'],['experience','Teaching experience']])$(k).innerHTML=SITE[k].length?`<h3>${h}</h3><ul class="list">${SITE[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:todo(h.toLowerCase());
+$('photo').innerHTML=SITE.photo?`<img src="${esc(SITE.photo)}" alt="Saheb Navghare" width="654" height="654">`:todo('a photo of Saheb');
 const wa=SITE.whatsapp.replace(/\D/g,'');
 $('contact').innerHTML=(wa?`<a class="btn" href="https://wa.me/${wa}">WhatsApp +${wa}</a>`:todo('WhatsApp number'))+(SITE.youtube?`<a class="btn" href="${safe(SITE.youtube)}">YouTube channel</a>`:todo('YouTube channel'))+(SITE.email?`<a class="btn alt" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`:todo('email address'));
 
@@ -173,7 +175,7 @@ if(!SITE.draft){
   hide(!SITE.notices.length,$('notices').parentNode);
   hide(!SITE.assignments.length,$('assignments'));
   hide(!SITE.lectures.length,$('s-lectures'));hide(!SITE.lectures.length,document.querySelector('.tiles a[href="#lectures"]'));
-  hide(!SITE.classes,$('classes').parentNode);
+  hide(!SITE.classes,$('classes').parentNode);hide(!SITE.classes&&!SITE.photo,$('side'));
   const f=document.querySelector('footer');hide(!wa&&!SITE.youtube&&!SITE.email,f);
   // With only a YouTube link there is nowhere to send a question, so the footer invites visitors to watch instead.
   if(!wa&&!SITE.email){f.querySelector('h2').textContent='Learn on YouTube';f.querySelector('p').textContent='Maths lectures and problem solving with Saheb Sir.'}}
