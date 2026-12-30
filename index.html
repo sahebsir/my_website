@@ -94,7 +94,8 @@ label{display:grid;gap:4px;font-size:15px}
 </main>
 <footer class="band blue"><div class="in two"><div class="stackv"><h2>Stuck on a problem?</h2><p>Send the question and your attempt.</p></div><div class="row" id="contact"></div></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="content.js"></script>
+<!-- GitHub Pages lets browsers reuse files for 10 minutes. A new address on each visit makes them fetch the latest content.js. -->
+<script>document.write('<script src="content.js?t='+Date.now()+'"><\/script>')</script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const K=s=>window.katex?katex.renderToString(s,{throwOnError:false}):esc(s);
