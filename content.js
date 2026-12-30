@@ -5,6 +5,7 @@ const SITE = {
   youtube: "https://www.youtube.com/channel/UCNGkEjcONdALeyiW7ARn48g",    // full channel link, e.g. https://www.youtube.com/@yourchannel
   whatsapp: "",   // number with country code, digits only
   email: "",
+  photo: "saheb-sir.jpg",   // image file in this folder; give a new photo a new file name
   bio: "",        // two or three sentences for the About page
   qualifications: [
     "MSc (Mathematics)",
