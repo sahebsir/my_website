@@ -95,13 +95,13 @@ label{display:grid;gap:4px;font-size:15px}
 <section class="band"><div class="in stackv"><h2>Practise by chapter</h2><p class="soft">The 14 mathematics units of the JEE Main syllabus.</p><ul class="units" id="units"></ul></div></section>
 </div>
 <div data-v="question-bank" hidden><section class="band"><div class="in"><h2>Question bank</h2>
-<div class="filters"><label for="fu">Chapter<select id="fu"></select></label><label for="fl">Level<select id="fl"><option value="">All levels</option><option>Main</option><option>Advanced</option></select></label><p id="count" class="soft" role="status"></p><button class="btn alt" id="clear">Clear my answers</button></div><div id="qs"></div></div></section></div>
+<div class="filters"><label for="fu">Chapter<select id="fu"></select></label><label for="fl">Level<select id="fl"><option value="">All levels</option><option>Main</option><option>Advanced</option></select></label><label for="fs">Paper<select id="fs"></select></label><p id="count" class="soft" role="status"></p><button class="btn alt" id="clear">Clear my answers</button></div><div id="qs"></div></div></section></div>
 <div data-v="practice-test" hidden><section class="band"><div class="in" id="test"></div></section></div>
 <div data-v="formula-sheets" hidden><section class="band"><div class="in"><h2>Formula sheets</h2><div class="sheets" id="sheets"></div></div></section></div>
 <div data-v="resources" hidden><section class="band"><div class="in stackv"><h2>Resources</h2></div></section>
 <section class="band pink" id="s-assignments"><div class="in two"><div class="stackv"><h3>Assignments</h3><p>Until the PDF sheets are up, every chapter in the question bank works as a short assignment.</p><div><a class="btn" href="#question-bank">Go to the question bank</a></div></div><div id="assignments"></div></div></section>
 <section class="band" id="s-lectures"><div class="in two"><div class="stackv"><h3>Lectures</h3><p>Video lessons, grouped by chapter.</p></div><div id="lectures"></div></div></section>
-<section class="band pink" id="s-papers"><div class="in two"><div class="stackv"><h3>Exam papers</h3><p>Past papers are best taken from the official exam websites.</p></div><ul class="list"><li><a href="https://jeeadv.ac.in/">JEE Advanced official website</a><br>Exam notices and past papers</li><li><a href="https://jeemain.nta.nic.in/">JEE Main official website</a><br>Notices, syllabus and papers from NTA</li></ul></div></section>
+<section class="band pink" id="s-papers"><div class="in two"><div class="stackv"><h3>Exam papers</h3><p>Solve past paper questions here, or take the full papers from the official exam websites.</p><div id="papers" class="stackv"></div></div><ul class="list"><li><a href="https://jeeadv.ac.in/">JEE Advanced official website</a><br>Exam notices and past papers</li><li><a href="https://jeemain.nta.nic.in/">JEE Main official website</a><br>Notices, syllabus and papers from NTA</li></ul></div></section>
 <section class="band" id="s-books"><div class="in two"><div class="stackv"><h3>Books</h3><p>A suggested starting list.</p><p class="todo">Saheb to confirm or change these books</p></div><ul class="list"><li><b>NCERT Mathematics, Classes 11 and 12</b><br>Read first, for definitions and standard examples. Free at <a href="https://ncert.nic.in/">ncert.nic.in</a></li><li><b>Plane Trigonometry</b>, S. L. Loney<br>Identities, equations and properties of triangles</li><li><b>The Elements of Coordinate Geometry</b>, S. L. Loney<br>Straight lines, circles and conics</li><li><b>Higher Algebra</b>, Hall and Knight<br>Quadratics, series, and permutations and combinations</li></ul></div></section></div>
 <div data-v="about" hidden><section class="band"><div class="in two"><div class="stackv"><h2>About Saheb Sir</h2><p>Saheb Navghare teaches mathematics to students preparing for JEE.</p><div id="bio"></div><div id="qualifications"></div><div id="experience"></div></div>
 <div class="stackv" id="side"><div id="photo"></div><div class="stackv"><h2>Classes</h2><div id="classes"></div></div></div></div></section></div>
@@ -115,7 +115,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const K=s=>window.katex?katex.renderToString(s,{throwOnError:false}):esc(s);
 const tx=s=>s.split('$').map((p,i)=>i%2?K(p):esc(p)).join('');
 const todo=t=>`<p class="todo">To add: ${t}</p>`,safe=u=>/^https:\/\//.test(u)?esc(u):'#home';
-const blank=()=>({ans:{},open:{},draft:{},unit:'',level:'',test:null});
+const blank=()=>({ans:{},open:{},draft:{},unit:'',level:'',src:'',test:null});
 let S=blank();const KEY='jee-maths-v1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const byId=id=>QUESTIONS.find(q=>q.id===id);
@@ -129,15 +129,15 @@ function card(q,p,mode,n){
   const opts=q.o?`<div class="opts">${q.o.map((o,i)=>`<button data-act="pick" data-i="${i}" ${done?'disabled':`aria-pressed="${a===i}"`} class="${done?(i===q.a?'yes':i===a?'no':''):a===i?'sel':''}">${tx(o)}</button>`).join('')}</div>`
    :`<div class="row"><label for="${p+q.id}">Numerical answer<input type="text" inputmode="decimal" autocomplete="off" id="${p+q.id}" value="${esc(has(a)?a:S.draft[q.id]||'')}" ${done?'disabled':''} size="10"></label>${mode==='learn'&&!done?'<button class="btn" data-act="check" style="align-self:end">Check</button>':''}</div>`;
   const res=done?`<p class="${right(q,a)?'good':'bad'}">${right(q,a)?'Correct':has(a)?'Not correct. The answer is '+tx(key(q)):'Not attempted. The answer is '+tx(key(q))}</p>`:'';
-  return `<article class="q" data-q="${q.id}" data-p="${p}" data-m="${mode}"><div class="meta"><span>${n?'Question '+n:esc(UNITS[q.u])}</span><span>${n?esc(UNITS[q.u]):q.l+' level'}</span></div><p class="qt">${tx(q.q)}</p>${opts}<div role="status">${res}</div>${mode==='learn'?`<div class="row"><button class="btn alt" data-act="sol" aria-expanded="${!!show}">${show?'Hide':'Show'} solution</button>${done?'<button class="btn alt" data-act="retry">Try again</button>':''}</div>`:''}${show?`<p class="sol">${tx(q.s)}</p>`:''}</article>`}
+  return `<article class="q" data-q="${q.id}" data-p="${p}" data-m="${mode}"><div class="meta"><span>${n?'Question '+n:esc(UNITS[q.u])}</span><span>${n?esc(UNITS[q.u]):q.l+' level'}</span>${q.src?`<span>${esc(q.src)}</span>`:''}</div><p class="qt">${tx(q.q)}</p>${opts}<div role="status">${res}</div>${mode==='learn'?`<div class="row"><button class="btn alt" data-act="sol" aria-expanded="${!!show}">${show?'Hide':'Show'} solution</button>${done?'<button class="btn alt" data-act="retry">Try again</button>':''}</div>`:''}${show?`<p class="sol">${tx(q.s)}</p>`:''}</article>`}
 
 const day=()=>{const d=new Date;return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const potd=()=>$('potd').innerHTML=card(QUESTIONS[day()%QUESTIONS.length],'d-','learn');
 function bank(){
-  $('fu').value=S.unit;$('fl').value=S.level;
-  const l=QUESTIONS.filter(q=>(S.unit===''||q.u===+S.unit)&&(!S.level||q.l===S.level));
+  $('fu').value=S.unit;$('fl').value=S.level;$('fs').value=S.src;
+  const l=QUESTIONS.filter(q=>(S.unit===''||q.u===+S.unit)&&(!S.level||q.l===S.level)&&(!S.src||q.src===S.src));
   $('count').textContent=`${l.length} question${l.length===1?'':'s'}, ${l.filter(q=>has(S.ans[q.id])).length} attempted`;
-  $('qs').innerHTML=l.map(q=>card(q,'b-','learn')).join('')||'<p>No questions match both filters yet. Choose another level or chapter.</p>'}
+  $('qs').innerHTML=l.map(q=>card(q,'b-','learn')).join('')||'<p>No questions match these filters yet. Choose another chapter, level or paper.</p>'}
 
 const tq=TEST.ids.map(byId),max=tq.length*4;let sure=false;
 function finish(){S.test.done=true;save();test();if(view==='practice-test')scrollTo(0,0)}
@@ -152,7 +152,8 @@ function tick(){const t=S.test;if(!t||t.done)return;const s=Math.ceil((t.end-Dat
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,c=b.closest('.q');
-  if(act==='unit'){S.unit=b.dataset.u;S.level='';save();bank();location.hash='question-bank';return}
+  if(act==='unit'){S.unit=b.dataset.u;S.level='';S.src='';save();bank();location.hash='question-bank';return}
+  if(act==='paper'){S.src=b.dataset.src;S.unit='';S.level='';save();bank();location.hash='question-bank';return}
   if(act==='start'){S.test={ans:{},end:Date.now()+TEST.minutes*6e4,done:false};save();return test()}
   if(act==='again'){S.test=null;save();test();return scrollTo(0,0)}
   if(act==='submit'){const m=tq.filter(q=>!has(S.test.ans[q.id])).length;if(m&&!sure){sure=true;b.textContent=`Submit with ${m} unanswered?`;return}return finish()}
@@ -168,6 +169,9 @@ document.addEventListener('input',e=>{const c=e.target.closest('.q');if(!c)retur
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.q input'))e.target.closest('.q').querySelector('[data-act=check]')?.click()});
 $('fu').innerHTML='<option value="">All chapters</option>'+UNITS.map((u,i)=>`<option value="${i}">${esc(u)}</option>`).join('');
 $('fu').onchange=e=>{S.unit=e.target.value;save();bank()};$('fl').onchange=e=>{S.level=e.target.value;save();bank()};
+const papers=[...new Set(QUESTIONS.map(q=>q.src).filter(Boolean))];
+$('fs').innerHTML='<option value="">All questions</option>'+papers.map(p=>`<option>${esc(p)}</option>`).join('');$('fs').onchange=e=>{S.src=e.target.value;save();bank()};
+$('papers').innerHTML=papers.map(p=>`<div><p><b>${esc(p)}</b><br>${QUESTIONS.filter(q=>q.src===p).length} maths questions with solutions</p><button class="btn" data-act="paper" data-src="${esc(p)}" style="margin-top:10px">Solve this paper</button></div>`).join('');
 $('clear').onclick=()=>{S.ans={};S.open={};S.draft={};save();bank();potd()};
 
 $('units').innerHTML=UNITS.map((u,i)=>`<li><button data-act="unit" data-u="${i}"><span>${esc(u)}</span><span class="soft">${QUESTIONS.filter(q=>q.u===i).length}</span></button></li>`).join('');
