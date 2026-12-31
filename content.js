@@ -684,7 +684,7 @@ const MOCKS = [
   { id: "jee-advanced-2026-paper-2", src: ADV2, minutes: 60, sections: [[4,3,1],[5,4,1],[5,4,0],[4,2,0]] }
 ];
 
-// The short mixed test on the Practice test page.
+// No longer shown on the site. Older copies of index.html saved in browsers still read this line. Safe to delete later.
 const TEST = { minutes: 25, ids: ["fn1","mt1","sq1","in1","de1","pb1","td1","pr1","qd1","cr1"] };
 
 const FORMULAS = [
