@@ -65,6 +65,9 @@ input[type=range]{width:100%;height:44px;accent-color:#fff;margin:0}
 .sol{border-top:1px solid var(--line);padding-top:14px;max-width:none;line-height:1.9}.good{color:var(--ok);font-weight:600}.bad{color:var(--red);font-weight:600}
 input[type=text],select{min-height:46px;font:inherit;padding:8px 12px;border:1.5px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink);max-width:100%}
 label{display:grid;gap:4px;font-size:15px}
+.step{border:0;margin:0;padding:0;display:grid;gap:10px}.step legend{padding:0;margin-bottom:10px;font-weight:600}
+.step button{min-width:104px}.step button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.picked{border-top:2px solid var(--ink);padding-top:18px}
 .filters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:24px 0}
 .sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:36px 48px;margin-top:32px}
 .sheets dl{margin:12px 0 0;border-top:2px solid var(--ink)}.sheets dl div{border-bottom:1px solid var(--line);padding:10px 0}dt{color:var(--soft);font-size:15px}dd{margin:0}
@@ -115,7 +118,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const K=s=>window.katex?katex.renderToString(s,{throwOnError:false}):esc(s);
 const tx=s=>s.split('$').map((p,i)=>i%2?K(p):esc(p)).join('');
 const todo=t=>`<p class="todo">To add: ${t}</p>`,safe=u=>/^https:\/\//.test(u)?esc(u):'#home';
-const blank=()=>({ans:{},open:{},draft:{},unit:'',level:'',src:'',test:null});
+const blank=()=>({ans:{},open:{},draft:{},unit:'',level:'',src:'',pick:[],test:null});
 let S=blank();const KEY='jee-maths-v1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const byId=id=>QUESTIONS.find(q=>q.id===id);
@@ -156,6 +159,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,c=b.closest('.q');
   if(act==='unit'){S.unit=b.dataset.u;S.level='';S.src='';save();bank();location.hash='question-bank';return}
   if(act==='paper'){S.src=b.dataset.src;S.unit='';S.level='';save();bank();location.hash='question-bank';return}
+  if(act==='step'){const n=+b.dataset.n,box=b.closest('#mocks,#papers').id;S.pick=[...S.pick.slice(0,n),b.dataset.pick];save();picker();$(box).querySelector(`[data-n="${n}"][aria-pressed=true]`)?.focus({preventScroll:true});return}
   if(act==='start'){S.test={ans:{},end:Date.now()+TEST.minutes*6e4,done:false};save();return test()}
   if(act==='again'){S.test=null;save();test();return scrollTo(0,0)}
   if(act==='submit'){const m=tq.filter(q=>!has(S.test.ans[q.id])).length;if(m&&!sure){sure=true;b.textContent=`Submit with ${m} unanswered?`;return}return finish()}
@@ -177,11 +181,34 @@ const mockUrl=m=>'test.html?paper='+encodeURIComponent(m.id);
 const adv=s=>s.startsWith('JEE Advanced');
 const papers=[...new Set(QUESTIONS.map(q=>q.src).filter(Boolean))].sort((a,b)=>adv(b)-adv(a)); // JEE Advanced first
 $('fs').innerHTML='<option value="">All questions</option>'+papers.map(p=>`<option>${esc(p)}</option>`).join('');$('fs').onchange=e=>{S.src=e.target.value;save();bank()};
-$('papers').innerHTML=papers.map(p=>`<div><p><b>${esc(p)}</b><br>${QUESTIONS.filter(q=>q.src===p).length} maths questions with solutions</p><button class="btn" data-act="paper" data-src="${esc(p)}" style="margin-top:10px">Solve this paper</button>${MOCKS.filter(m=>m.src===p).map(m=>` <a class="btn alt" href="${mockUrl(m)}" style="margin-top:10px">Take it as a timed test</a>`).join('')}</div>`).join('');
 // Mock tests run on their own page, test.html, which keeps its progress in localStorage.
 const mockState=m=>{try{const t=JSON.parse(localStorage.getItem('jee-mock-v1:'+m.id));return !t?'Start the mock test':t.done||Date.now()>=t.end?'See your result':'Resume the test'}catch{return 'Start the mock test'}};
-const mockList=l=>l.map(m=>{const n=QUESTIONS.filter(q=>q.src===m.src).length,k=m.sections?m.sections.reduce((s,x)=>s+x[0]*x[1],0):n*4;return `<div class="q" style="margin-top:8px"><h3>${esc(m.src)}</h3><p class="soft">Mathematics: ${n} questions, ${m.minutes} minutes, ${k} marks</p><div><a class="btn" href="${mockUrl(m)}">${mockState(m)}</a></div></div>`}).join('');
-$('mocks').innerHTML='<h2>JEE Advanced mock tests</h2><p>An exam-style screen with a countdown, question palette and mark for review, using the marking of the real paper, with partial marks. You get your score and full solutions at the end.</p>'+mockList(MOCKS.filter(m=>adv(m.src)))+'<h2 style="margin-top:24px">JEE Main mock tests</h2><p>The same screen, with JEE Main marking.</p>'+mockList(MOCKS.filter(m=>!adv(m.src)));
+// Paper picker, shown on the Practice test page and under Exam papers. The steps come from the paper labels:
+// "JEE Main 2026, 21 January, Shift 1" gives exam, year, date and shift; "JEE Advanced 2026, Paper 1" gives exam, year and paper.
+const parts=p=>{const m=p.match(/^(JEE \w+) (\d{4}), (.+)$/);return m?[m[1],m[2],...m[3].split(', ')]:[p]};
+const tree=papers.map(p=>({p,k:parts(p)}));
+const when=k=>Date.parse(k[2]+' '+k[1])||0;
+const stepName=k=>['Choose your exam','Choose the year',k[0]==='JEE Advanced'?'Choose the paper':'Choose the date','Choose the shift'][k.length];
+function picker(){
+  let k=[],l=tree,steps='',paper;
+  for(;;){
+    const n=k.length,o=[...new Set(l.map(x=>x.k[n]))];
+    if(n===0)o.sort((a,b)=>adv(a)-adv(b));
+    else if(n===1)o.sort((a,b)=>b-a);
+    else if(n===2)o.sort((a,b)=>when([...k,a])-when([...k,b])||a.localeCompare(b));
+    else o.sort();
+    const v=o.includes(S.pick[n])?S.pick[n]:null;
+    steps+=`<fieldset class="step"><legend>${n+1}. ${stepName(k)}</legend><div class="row">${o.map(x=>`<button class="btn alt" data-act="step" data-n="${n}" data-pick="${esc(x)}" aria-pressed="${x===v}">${esc(x)}</button>`).join('')}</div></fieldset>`;
+    if(v===null)break;
+    k=[...k,v];l=l.filter(x=>x.k[n]===v);
+    paper=l.find(x=>x.k.length===k.length);if(paper)break}
+  let out='';
+  if(paper){
+    const p=paper.p,m=MOCKS.find(m=>m.src===p),n=QUESTIONS.filter(q=>q.src===p).length,marks=m&&(m.sections?m.sections.reduce((s,x)=>s+x[0]*x[1],0):n*4);
+    out=`<div class="picked stackv"><h3>${esc(p)}</h3><p class="soft">Mathematics: ${n} questions${m?`, ${m.minutes} minutes, ${marks} marks${m.sections?', with the partial marks of the real paper':''}`:''}</p><div class="row">${m?`<a class="btn" href="${mockUrl(m)}">${mockState(m)}</a>`:''}<button class="btn alt" data-act="paper" data-src="${esc(p)}">See questions with solutions</button></div></div>`}
+  const going=MOCKS.filter(m=>m.src!==paper?.p&&mockState(m)==='Resume the test').map(m=>`<p>You have a test running: <a href="${mockUrl(m)}">resume ${esc(m.src)}</a></p>`).join('');
+  $('mocks').innerHTML='<h2>Mock tests</h2><p>Past papers on an exam-style screen with a countdown, question palette and mark for review. You get your score and full solutions at the end.</p>'+going+steps+`<div role="status">${out}</div>`;
+  $('papers').innerHTML=steps+`<div role="status">${out}</div>`}
 $('clear').onclick=()=>{S.ans={};S.open={};S.draft={};save();bank();potd()};
 
 $('units').innerHTML=UNITS.map((u,i)=>`<li><button data-act="unit" data-u="${i}"><span>${esc(u)}</span><span class="soft">${QUESTIONS.filter(q=>q.u===i).length}</span></button></li>`).join('');
@@ -230,11 +257,11 @@ function route(){
   document.querySelectorAll('[data-v]').forEach(x=>x.hidden=x.dataset.v!==v);
   document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+v){a.setAttribute('aria-current','page');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-60}else a.removeAttribute('aria-current')});
   sub?sub.scrollIntoView():scrollTo(0,0)}
-addEventListener('hashchange',route);
+addEventListener('hashchange',route);addEventListener('pageshow',e=>{if(e.persisted)picker()});
 function start(d){
   try{d=d||JSON.parse(localStorage.getItem(KEY))}catch{}
   if(d&&typeof d==='object')S={...blank(),...d};
-  potd();bank();test();draw(+tp.value);route();setInterval(tick,500)}
+  potd();bank();picker();test();draw(+tp.value);route();setInterval(tick,500)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data);
 }</script></body></html>
