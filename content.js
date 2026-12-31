@@ -91,6 +91,13 @@ const QUESTIONS = [
 {id:"m26j21a25",src:J21S1,u:7,l:"Main",q:r`Find the value of $6\displaystyle\int_0^\pi|\sin3x+\sin2x+\sin x|\,dx$.`,a:17,s:r`$\sin3x+\sin2x+\sin x=\sin2x\,(2\cos x+1)$. On $[0,\pi]$ this changes sign at $\dfrac\pi2$ and $\dfrac{2\pi}3$, and it is negative only between them. Let $F(x)=-\dfrac{\cos3x}3-\dfrac{\cos2x}2-\cos x$. Then $F(0)=-\dfrac{11}6$, $F\left(\dfrac\pi2\right)=\dfrac12$, $F\left(\dfrac{2\pi}3\right)=\dfrac5{12}$ and $F(\pi)=\dfrac56$. The integral is $\dfrac73+\dfrac1{12}+\dfrac5{12}=\dfrac{17}6$, so the answer is $17$.`}
 ];
 
+// Full mock tests, taken on test.html. src picks every question of that paper.
+// Section A is the multiple choice questions and Section B the numerical ones.
+const MOCKS = [
+  { id: "jee-main-2026-21-jan-shift-1", src: J21S1, minutes: 60 }
+];
+
+// The short mixed test on the Practice test page.
 const TEST = { minutes: 25, ids: ["fn1","mt1","sq1","in1","de1","pb1","td1","pr1","qd1","cr1"] };
 
 const FORMULAS = [

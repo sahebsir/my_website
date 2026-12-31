@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>JEE Main maths mock test | Saheb Sir</title>
+<meta name="description" content="Timed JEE Main maths mock test with an exam-style screen, question palette, score and full solutions, by Saheb Sir.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=STIX+Two+Text:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1230);--ink:light-dark(#141b3c,#eef0fb);--soft:light-dark(#4b5378,#b3badb);--line:light-dark(#c9d0ee,#333d70);--panel:light-dark(#eef1fb,#151c42);--blue:#2438b0;--link:light-dark(#2438b0,#aab6ff);--red:light-dark(#c9183f,#ff8ba1);--ok:light-dark(#10693f,#7fdcac);
+--s-a:#2f7d32;--s-n:#c4431f;--s-m:#5b3aa6;--s-v:light-dark(#e3e6f1,#39426f);--fs:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif}
+h1,h2,h3{font-family:"STIX Two Text",Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(26px,3.4vw,36px)}h2{font-size:24px}h3{font-size:20px}p{margin:0}a{color:var(--link)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ff8ba1;outline-offset:2px}
+.btn{min-height:46px;padding:9px 18px;border:2px solid var(--blue);border-radius:4px;background:var(--blue);color:#fff;font-weight:500;line-height:1.25;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.alt{background:none;color:var(--link);border-color:currentColor}
+.btn.save{background:var(--s-a);border-color:var(--s-a)}.btn.sm{background:#f0b254;border-color:#f0b254;color:#2b1a00}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top{background:var(--blue);color:#fff;display:flex;gap:8px 18px;align-items:center;padding:8px 20px}
+.half{display:block;width:18px;height:18px;margin:auto;border:2px solid #fff;border-radius:50%;background:linear-gradient(90deg,#fff 50%,#0000 50%)}
+.brand{white-space:nowrap;font:600 21px/1.2 "STIX Two Text",Georgia,serif;color:#fff;text-decoration:none;margin-right:auto}
+.top button{background:none;border:1px solid #ffffff80;border-radius:4px;color:#fff;min-width:40px;min-height:40px;padding:4px 10px}
+#clock{background:#fff;color:#2438b0;border-radius:4px;padding:5px 12px;font-weight:600;font-size:20px;line-height:1.4;font-variant-numeric:tabular-nums}#clock.low{background:#c9183f;color:#fff}
+
+/* Question status: shape as well as colour */
+.st{position:relative;isolation:isolate;display:inline-grid;place-items:center;width:44px;height:40px;border:0;background:none;padding:0;color:#fff;font-weight:600;font-size:16px;flex:none}
+.st::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--s-v);border-radius:4px}
+.st.v{color:var(--ink)}
+.st.n::before{background:var(--s-n);border-radius:0;clip-path:polygon(0 0,100% 12%,100% 88%,0 100%)}
+.st.a::before{background:var(--s-a);border-radius:0;clip-path:polygon(0 12%,100% 0,100% 100%,0 88%)}
+.st.m::before,.st.am::before{background:var(--s-m);border-radius:50%;inset:0 2px}
+.st.am::after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--s-a);border:2px solid var(--bg);font-size:10px;line-height:14px;text-align:center}
+.st[aria-current]{outline:3px solid var(--link);outline-offset:2px}
+
+/* Instructions and result */
+.page{max-width:900px;margin:auto;padding:clamp(24px,4vw,44px) 20px 64px;display:grid;gap:22px}
+.page ol,.page ul{margin:0;padding-left:24px;display:grid;gap:8px}
+.legend{list-style:none;padding:0!important}.legend li{display:flex;gap:14px;align-items:center}
+.agree{border-top:2px solid var(--ink);padding-top:20px;display:grid;gap:16px;justify-items:start}
+.check{display:flex;gap:12px;align-items:center;min-height:44px}.check input{width:22px;height:22px;flex:none;accent-color:var(--link);margin:0}
+label.name{display:grid;gap:4px}input[type=text]{min-height:46px;padding:8px 12px;border:1.5px solid var(--soft);border-radius:4px;background:var(--bg);max-width:100%}
+.soft{color:var(--soft)}
+
+/* Exam screen */
+#exam{height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+.info{background:var(--panel);border-bottom:1px solid var(--line);padding:8px 20px;display:flex;flex-wrap:wrap;gap:2px 32px}.info b{font-weight:600}
+.body{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 348px}.body.wide{grid-template-columns:minmax(0,1fr)}
+.main{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.tabs{display:flex;gap:8px;padding:12px 20px;border-bottom:1px solid var(--line);align-items:center}
+.tabs button{white-space:nowrap;flex:none;border:1.5px solid var(--line);border-radius:4px;background:none;padding:6px 14px;min-height:44px;color:var(--link)}.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs #pal{margin-left:auto}
+.qbox{overflow:auto;padding:18px 20px 28px;font-size:var(--fs)}
+.qhead{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline;justify-content:space-between;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.qhead .soft{font-size:15px}
+.qt{max-width:80ch;overflow-x:auto;overflow-y:hidden;padding:4px 0}.katex{font-size:1.1em}
+.opts{border:0;margin:14px 0 0;padding:0;display:grid;gap:4px;max-width:80ch}
+.opts label{display:flex;gap:14px;align-items:center;min-height:52px;padding:6px 10px;border-radius:4px;cursor:pointer}.opts label:hover{background:var(--panel)}
+.opts input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--link)}
+.num{margin-top:18px;display:grid;gap:12px;justify-items:start}.num input{width:204px;font-size:20px}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:6px}.pad button{height:46px;border:1.5px solid var(--line);border-radius:4px;background:var(--panel);font-weight:600;font-size:18px}
+.acts{border-top:1.5px solid var(--ink);padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;background:var(--bg)}.acts .end{margin-left:auto}
+.side{border-left:1px solid var(--line);padding:16px;overflow:auto;background:var(--bg);display:grid;gap:18px;align-content:start}
+.key{list-style:none;margin:0;padding:12px;border:2px dotted var(--soft);display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:15px;line-height:1.3}.key li{display:flex;gap:10px;align-items:center}.key li:last-child{grid-column:1/-1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,44px);gap:10px;justify-content:start}
+#close{display:none}
+#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:4px;max-width:min(92vw,520px);width:max-content;z-index:9}#toast:empty{display:none}
+dialog{border:0;border-radius:6px;background:var(--bg);color:var(--ink);padding:24px;width:min(94vw,580px)}dialog::backdrop{background:#0009}dialog>*+*{margin-top:16px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:right;font-weight:400;vertical-align:bottom;line-height:1.3}th{font-weight:600}th:first-child,td:first-child{text-align:left;white-space:nowrap}
+td{white-space:nowrap}
+.score{font:600 clamp(48px,9vw,80px)/1 "STIX Two Text",serif}
+.rev{border-top:2px solid var(--ink);padding:18px 0 10px;display:grid;gap:12px}.rev ol{padding:0;list-style:none}.rev li{border:1.5px solid var(--line);border-radius:4px;padding:8px 14px;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
+.rev li.yes{border-color:var(--ok)}.rev li.no{border-color:var(--red)}.good{color:var(--ok);font-weight:600}.bad{color:var(--red);font-weight:600}
+.sol{line-height:1.9;overflow-wrap:anywhere;overflow-x:auto;overflow-y:hidden;padding-top:8px}summary{cursor:pointer;color:var(--link);min-height:44px;display:flex;align-items:center;font-weight:500}
+@media(max-width:860px){
+.top,.info,.tabs,.qbox,.acts{padding-left:14px;padding-right:14px}.top{gap:6px}.brand{font-size:18px}#clock{font-size:17px;padding:5px 8px}.top button{min-width:36px;padding:4px 6px}
+.info{font-size:15px;padding-top:4px;padding-bottom:4px}.info .sub{display:none}
+.body,.body.wide{grid-template-columns:minmax(0,1fr)}
+.side{position:fixed;inset:0 0 0 auto;width:min(348px,92vw);z-index:5;box-shadow:0 0 0 100vmax #0008}#close{display:block}
+.tabs{gap:6px;padding-top:8px;padding-bottom:8px;overflow-x:auto}.tabs button{padding:6px 7px;font-size:14px}
+.acts{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding-top:8px;padding-bottom:8px}.acts .btn{padding:4px 8px;font-size:15px;min-height:44px;grid-column:span 3}.acts .btn:nth-child(n+5){grid-column:span 2}.acts .end{margin:0}dialog th,dialog td{font-size:14px;padding-right:6px}
+#toast{bottom:176px}}
+</style></head><body>
+<div id="app"></div><div id="toast" role="status"></div><dialog id="dlg" aria-labelledby="dh"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<!-- As on the home page: a new address on each visit makes browsers fetch the latest content.js. -->
+<script>document.write('<script src="content.js?t='+Date.now()+'"><\/script>')</script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const K=s=>window.katex?katex.renderToString(s,{throwOnError:false}):esc(s);
+const tx=s=>s.split('$').map((p,i)=>i%2?K(p):esc(p)).join('');
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+const M=MOCKS.find(m=>m.id===new URLSearchParams(location.search).get('paper'))||MOCKS[0];
+const all=QUESTIONS.filter(q=>q.src===M.src);
+// Section A is multiple choice, Section B is numerical.
+const SECS=[['Section A',all.filter(q=>q.o)],['Section B',all.filter(q=>!q.o)]].filter(s=>s[1].length);
+const qs=SECS.flatMap(s=>s[1]),secOf=i=>SECS.findIndex(s=>s[1].includes(qs[i]));
+const KEY='jee-mock-v1:'+M.id;
+const PLUS=4,MINUS=1;
+
+// T.saved holds answers that count. T.work is the choice on screen, which counts only once it is saved.
+let T=load(KEY),D={size:18,...load('jee-mock-display')},filter='all',last=Date.now();
+const save=()=>store(KEY,T);
+const has=v=>v!=null&&String(v).trim()!==''&&!isNaN(v);
+const right=q=>has(T.saved[q.id])&&Number(T.saved[q.id])===q.a;
+const status=q=>{const h=has(T.saved[q.id]),m=T.mark[q.id];return m?h?'am':'m':h?'a':T.seen[q.id]?'n':'v'};
+const NAMES={a:'Answered',n:'Not answered',v:'Not visited',m:'Marked for review',am:'Answered and marked for review'};
+const count=l=>{const c={a:0,n:0,v:0,m:0,am:0};l.forEach(q=>c[status(q)]++);return c};
+const dirty=()=>{const s=T.saved[qs[T.i].id];return has(T.work)?!has(s)||Number(s)!==Number(T.work):has(s)};
+const hms=s=>[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':');
+const ms=s=>`${Math.floor(s/60)} min ${Math.floor(s%60)} s`;
+let tt;const toast=t=>{$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4000)};
+
+function display(){
+  document.documentElement.style.setProperty('--fs',D.size+'px');
+  if(D.theme)document.documentElement.dataset.theme=D.theme;store('jee-mock-display',D)}
+const top_=clock=>`<div class="top"><a class="brand" href="./#practice-test">Saheb Sir</a>${clock?'<span id="clock" role="timer" aria-label="Time left"></span><button data-act="small" aria-label="Smaller text">A−</button><button data-act="big" aria-label="Larger text">A+</button>':''}<button data-act="theme" aria-label="Switch between light and dark"><span class="half"></span></button></div>`;
+
+function intro(){
+  $('app').innerHTML=top_()+`<main class="page"><div><h1>${esc(M.src)}</h1><p class="soft">Mathematics mock test. This is a practice test by Saheb Sir, not an official exam.</p></div>
+  <h2>Instructions</h2><ol>
+  <li>The test has <b>${qs.length} questions</b> and lasts <b>${M.minutes} minutes</b>: ${SECS.map(([n,l])=>`${n} has ${l.length} ${l[0].o?'multiple choice':'numerical'} questions`).join(', and ')}.</li>
+  <li>A correct answer gets <b>+${PLUS}</b>, a wrong answer gets <b>−${MINUS}</b> and an unattempted question gets <b>0</b>.</li>
+  <li>The clock at the top shows the time left. At zero, the test is submitted by itself. The clock keeps running if you close the page, and you can come back on the same device.</li>
+  <li><b>Save &amp; Next</b> saves your answer and opens the next question. <b>An answer that is not saved does not count.</b></li>
+  <li><b>Save &amp; Mark for Review</b> and <b>Mark for Review &amp; Next</b> flag a question so you can return to it. An answer you chose is saved and counts.</li>
+  <li><b>Back</b>, <b>Next</b> and the question numbers move to another question <b>without saving</b>.</li>
+  <li><b>Clear</b> removes your answer. For numerical questions, use the on-screen keypad or your keyboard.</li></ol>
+  <h2>Question palette</h2><ul class="legend">${[['v','You have not visited the question yet.'],['n','You have visited the question but not answered it.'],['a','You have answered the question.'],['m','You have marked the question for review without answering it.'],['am','You have answered the question and marked it for review. The answer counts.']].map(([c,t],i)=>`<li><span class="st ${c}" aria-hidden="true">${i+1}</span>${t}</li>`).join('')}</ul>
+  <div class="agree"><label class="name" for="nm">Your name (optional, stays on this device)<input type="text" id="nm" maxlength="60" autocomplete="name"></label>
+  <label class="check"><input type="checkbox" id="ok">I have read the instructions and I am ready to begin.</label><button class="btn save" data-act="start" id="go" disabled>Start the test</button></div></main>`;
+  $('ok').onchange=e=>$('go').disabled=!e.target.checked}
+
+function exam(){
+  $('app').innerHTML=`<div id="exam">${top_(1)}<div class="info">${T.name?`<span>Candidate: <b>${esc(T.name)}</b></span>`:''}<span>Paper: <b>${esc(M.src)}</b></span><span class="sub">Subject: <b>Mathematics</b></span></div>
+  <div class="body" id="body"><main class="main"><div class="tabs" id="tabs"></div><div class="qbox" id="qbox" tabindex="-1"></div>
+  <div class="acts"><button class="btn save" data-act="next-save">Save &amp; Next</button><button class="btn alt" data-act="clear">Clear</button><button class="btn sm" data-act="mark-save">Save &amp; Mark for Review</button><button class="btn" data-act="mark-next">Mark for Review &amp; Next</button><button class="btn alt" data-act="back">« Back</button><button class="btn alt" data-act="next">Next »</button><button class="btn save end" data-act="submit">Submit</button></div></main>
+  <aside class="side" id="side" aria-label="Question palette"></aside></div></div>`;
+  panel(innerWidth>860);question();tick()}
+
+function panel(on){$('side').hidden=!on;$('body').classList.toggle('wide',!on);paint()}
+
+function paint(){ // tabs and palette
+  const k=document.activeElement?.dataset?.k,s=secOf(T.i),l=SECS[s][1],c=count(l),open=!$('side').hidden;
+  $('tabs').innerHTML=SECS.map(([n,q],i)=>`<button data-act="sec" data-k="s${i}" data-i="${i}" aria-pressed="${i===s}">${n} <span aria-label="${q.filter(x=>has(T.saved[x.id])).length} of ${q.length} answered">(${q.filter(x=>has(T.saved[x.id])).length}/${q.length})</span></button>`).join('')+`<button id="pal" data-act="panel" data-k="pal" aria-expanded="${open}" aria-controls="side">${open?'Hide palette':'Palette'}</button>`;
+  $('side').innerHTML=`<button class="btn alt" id="close" data-act="panel">Close palette</button><ul class="key">${['a','n','v','m','am'].map(x=>`<li><span class="st ${x}">${c[x]}</span>${NAMES[x]}${x==='am'?' (counts)':''}</li>`).join('')}</ul><h3>${SECS[s][0]}</h3><div class="grid">${l.map(q=>{const i=qs.indexOf(q),st=status(q);return`<button class="st ${st}" data-act="jump" data-k="q${i}" data-i="${i}" aria-label="Question ${i+1}, ${NAMES[st].toLowerCase()}" ${i===T.i?'aria-current="true"':''}>${i+1}</button>`}).join('')}</div>`;
+  if(k)document.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})}
+
+function question(){
+  const q=qs[T.i];
+  $('qbox').innerHTML=`<div class="qhead"><h2>Question ${T.i+1}</h2><span class="soft">${q.o?'Multiple choice':'Numerical'}: +${PLUS} correct, −${MINUS} wrong</span></div><div class="qt" id="qt">${tx(q.q)}</div>`+
+  (q.o?`<fieldset class="opts" aria-labelledby="qt">${q.o.map((o,i)=>`<label><input type="radio" name="o" value="${i}" ${T.work===i?'checked':''}><b>${i+1})</b><span>${tx(o)}</span></label>`).join('')}</fieldset>`
+  :`<div class="num"><label class="name" for="na">Your answer<input type="text" id="na" inputmode="none" autocomplete="off" value="${esc(T.work??'')}"></label><div class="pad">${[1,2,3,4,5,6,7,8,9,'−',0,'.'].map(x=>`<button data-act="key" data-c="${x==='−'?'-':x}" ${x==='−'?'aria-label="minus"':x==='.'?'aria-label="decimal point"':''}>${x}</button>`).join('')}<button data-act="del" style="grid-column:1/-1">Backspace</button></div></div>`);
+  $('qbox').scrollTop=0}
+
+function go(i,quiet){
+  const lost=!quiet&&dirty(),n=T.i+1;
+  T.i=i;T.seen[qs[i].id]=1;T.work=T.saved[qs[i].id]??null;save();question();
+  if(innerWidth<=860&&!$('side').hidden)panel(false);else paint();
+  if(lost)toast(`Your change to question ${n} was not saved. Use Save & Next to save an answer.`)}
+function forward(){if(T.i+1<qs.length)return go(T.i+1,true);go(T.i,true);toast('That was the last question. Go back to any question, or submit the test.')}
+function put(){const id=qs[T.i].id;if(has(T.work))T.saved[id]=T.work;else delete T.saved[id]}
+function type(v){if(/^-?\d*\.?\d*$/.test(v)&&v.length<=12)T.work=v;$('na').value=T.work??'';save()}
+
+function ask(){
+  $('toast').textContent='';
+  const cs=SECS.map(([n,l])=>[n,l.length,count(l)]);
+  $('dlg').innerHTML=`<h2 id="dh">Submit the test?</h2><div class="scroll"><table><tr><th>Section</th><th>Answered</th><th>Not answered</th><th>Marked</th><th>Not visited</th></tr>${cs.map(([n,t,c])=>`<tr><td>${n} (${t})</td><td>${c.a+c.am}</td><td>${c.n+c.m}</td><td>${c.m+c.am}</td><td>${c.v}</td></tr>`).join('')}</table></div>
+  ${dirty()?`<p class="bad">Your change to question ${T.i+1} is not saved, so it will not count.</p>`:''}<p>You cannot change answers after you submit.</p><div class="row"><button class="btn save" data-act="finish">Submit the test</button>${dirty()&&(has(T.work)||!T.work)?'<button class="btn" data-act="keep">Save it first</button>':''}<button class="btn alt" data-act="cancel">Go back</button></div>`;
+  if(!$('dlg').open)$('dlg').showModal()}
+
+function finish(){
+  if($('dlg').open)$('dlg').close();
+  $('toast').textContent='';T.done=true;T.used=Math.min(Date.now(),T.end)-T.start;save();filter='all';result();scrollTo(0,0)}
+
+const tally=l=>{const c=l.filter(right).length,w=l.filter(q=>has(T.saved[q.id])).length-c;return{c,w,u:l.length-c-w,m:PLUS*c-MINUS*w,t:l.reduce((s,q)=>s+(T.spent[q.id]||0),0)}};
+const kind=q=>right(q)?'c':has(T.saved[q.id])?'w':'u';
+function result(){
+  const r=tally(qs),tot=qs.length*PLUS;
+  $('app').innerHTML=top_()+`<main class="page"><div><h1>Your result</h1><p class="soft">${T.name?esc(T.name)+', ':''}${esc(M.src)}, Mathematics</p></div>
+  <div class="score">${r.m<0?'−'+-r.m:r.m} / ${tot}</div><p>${r.c} correct, ${r.w} wrong, ${r.u} not attempted. Accuracy ${r.c+r.w?Math.round(100*r.c/(r.c+r.w))+'%':'not available'}. Time used: ${ms(T.used/1e3)}.</p>
+  <div class="scroll"><table><tr><th>Section</th><th>Marks</th><th>Correct</th><th>Wrong</th><th>Not attempted</th><th>Time</th></tr>${SECS.map(([n,l])=>{const x=tally(l);return`<tr><td>${n}</td><td>${x.m<0?'−'+-x.m:x.m} / ${l.length*PLUS}</td><td>${x.c}</td><td>${x.w}</td><td>${x.u}</td><td>${ms(x.t)}</td></tr>`}).join('')}</table></div>
+  <div class="row"><button class="btn" data-act="again">Take it again</button><a class="btn alt" href="./#practice-test">Back to the site</a></div>
+  <h2>Review with solutions</h2><div class="row" role="group" aria-label="Show">${[['all','All',qs.length],['w','Wrong',r.w],['u','Not attempted',r.u],['c','Correct',r.c]].map(([k,n,c])=>`<button class="btn ${filter===k?'':'alt'}" data-act="filter" data-f="${k}" aria-pressed="${filter===k}">${n} (${c})</button>`).join('')}</div>
+  <div>${qs.map((q,i)=>{const k=kind(q),v=T.saved[q.id];if(filter!=='all'&&filter!==k)return'';
+    return`<article class="rev"><div class="qhead" style="margin:0"><h3>Question ${i+1}</h3><span class="soft">${esc(UNITS[q.u])}, ${ms(T.spent[q.id]||0)}</span></div><div class="qt">${tx(q.q)}</div>${q.o?`<ol>${q.o.map((o,j)=>`<li class="${j===q.a?'yes':j===v?'no':''}"><span><b>${j+1})</b> ${tx(o)}</span>${j===q.a?`<span class="good">${j===v?'Your answer, correct':'Correct answer'}</span>`:j===v?'<span class="bad">Your answer</span>':''}</li>`).join('')}</ol>`:`<p>${has(v)?`Your answer: <b>${esc(v)}</b>. `:''}Correct answer: <b>${q.a}</b></p>`}
+    <p class="${k==='c'?'good':k==='w'?'bad':'soft'}">${{c:`Correct, +${PLUS}`,w:`Wrong, −${MINUS}`,u:'Not attempted, 0'}[k]}</p><details><summary>Show solution</summary><div class="sol">${tx(q.s)}</div></details></article>`}).join('')||'<p>No questions here.</p>'}</div></main>`}
+
+function tick(){
+  const now=Date.now(),d=Math.min((now-last)/1e3,2);last=now;
+  if(!T||T.done)return;
+  if(!document.hidden){const id=qs[T.i].id;T.spent[id]=(T.spent[id]||0)+d;save()}
+  const s=Math.ceil((T.end-now)/1e3);if(s<=0){finish();return toast('Time is up. Your saved answers have been submitted.')}
+  const c=$('clock');if(c){c.textContent=hms(s);c.classList.toggle('low',s<=300)}}
+
+const act={
+  start(){const n=Date.now();T={name:$('nm').value.trim(),start:n,end:n+M.minutes*6e4,i:0,saved:{},mark:{},seen:{[qs[0].id]:1},spent:{},work:null,done:false};last=n;save();exam()},
+  'next-save'(){if(T.work&&!has(T.work))return toast('Enter a number first.');put();delete T.mark[qs[T.i].id];forward()},
+  'mark-save'(){if(!has(T.work))return toast('Choose or enter an answer first, or use Mark for Review & Next.');put();T.mark[qs[T.i].id]=1;forward()},
+  'mark-next'(){if(T.work&&!has(T.work))return toast('Enter a number first, or clear it.');put();T.mark[qs[T.i].id]=1;forward()},
+  clear(){T.work=null;put();delete T.mark[qs[T.i].id];save();question();paint()},
+  back(){if(T.i)go(T.i-1)},next(){if(T.i+1<qs.length)go(T.i+1);else toast('This is the last question.')},
+  jump(b){go(+b.dataset.i)},sec(b){go(qs.indexOf(SECS[b.dataset.i][1][0]))},
+  key(b){const c=b.dataset.c;type((T.work??'')+c)},del(){type(String(T.work??'').slice(0,-1))},
+  panel(){panel($('side').hidden)},submit:ask,finish,cancel(){$('dlg').close()},
+  keep(){put();save();paint();ask()},
+  again(){T=null;try{localStorage.removeItem(KEY)}catch{}intro();scrollTo(0,0)},
+  filter(b){filter=b.dataset.f;result();document.querySelector(`[data-f="${filter}"]`).focus({preventScroll:true})},
+  small(){D.size=Math.max(15,D.size-2);display()},big(){D.size=Math.min(28,D.size+2);display()},
+  theme(){const dark=D.theme?D.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;D.theme=dark?'light':'dark';display()}};
+document.addEventListener('click',e=>{
+  // Clicking the chosen option again takes the choice away.
+  if(e.target.name==='o'){const i=+e.target.value;if(T.work===i){T.work=null;e.target.checked=false}else T.work=i;return save()}
+  const b=e.target.closest('[data-act]');if(b)act[b.dataset.act](b)});
+document.addEventListener('input',e=>{if(e.target.id==='na')type(e.target.value.replace('−','-'))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='na')act['next-save']()});
+
+display();
+if(T&&!T.done&&Date.now()>=T.end)T.done=true,T.used=T.end-T.start,save();
+!T?intro():T.done?result():exam();
+setInterval(tick,500);
+}</script></body></html>

@@ -91,12 +91,12 @@ label{display:grid;gap:4px;font-size:15px}
 <div class="stackv"><h2>Notices</h2><div id="notices"></div></div></div></section>
 <section class="band pink"><div class="in stackv"><h2>Study material</h2><div class="tiles">
 <a href="#assignments"><h3>Assignments</h3><span>Chapter-wise practice sheets</span></a><a href="#papers"><h3>Exam papers</h3><span>Past JEE Main and Advanced papers</span></a><a href="#lectures"><h3>Lectures</h3><span>Video lessons by chapter</span></a>
-<a href="#books"><h3>Books</h3><span>What to read, and for what</span></a><a href="#practice-test"><h3>Practice test</h3><span>10 questions in 25 minutes</span></a><a href="#formula-sheets"><h3>Formula sheets</h3><span>Quick revision before a test</span></a></div></div></section>
+<a href="#books"><h3>Books</h3><span>What to read, and for what</span></a><a href="#practice-test"><h3>Practice test</h3><span>A JEE Main mock test and a short mixed test</span></a><a href="#formula-sheets"><h3>Formula sheets</h3><span>Quick revision before a test</span></a></div></div></section>
 <section class="band"><div class="in stackv"><h2>Practise by chapter</h2><p class="soft">The 14 mathematics units of the JEE Main syllabus.</p><ul class="units" id="units"></ul></div></section>
 </div>
 <div data-v="question-bank" hidden><section class="band"><div class="in"><h2>Question bank</h2>
 <div class="filters"><label for="fu">Chapter<select id="fu"></select></label><label for="fl">Level<select id="fl"><option value="">All levels</option><option>Main</option><option>Advanced</option></select></label><label for="fs">Paper<select id="fs"></select></label><p id="count" class="soft" role="status"></p><button class="btn alt" id="clear">Clear my answers</button></div><div id="qs"></div></div></section></div>
-<div data-v="practice-test" hidden><section class="band"><div class="in" id="test"></div></section></div>
+<div data-v="practice-test" hidden><section class="band"><div class="in"><div id="mocks" class="stackv" style="margin-bottom:48px"></div><div id="test"></div></div></section></div>
 <div data-v="formula-sheets" hidden><section class="band"><div class="in"><h2>Formula sheets</h2><div class="sheets" id="sheets"></div></div></section></div>
 <div data-v="resources" hidden><section class="band"><div class="in stackv"><h2>Resources</h2></div></section>
 <section class="band pink" id="s-assignments"><div class="in two"><div class="stackv"><h3>Assignments</h3><p>Until the PDF sheets are up, every chapter in the question bank works as a short assignment.</p><div><a class="btn" href="#question-bank">Go to the question bank</a></div></div><div id="assignments"></div></div></section>
@@ -142,9 +142,9 @@ function bank(){
 const tq=TEST.ids.map(byId),max=tq.length*4;let sure=false;
 function finish(){S.test.done=true;save();test();if(view==='practice-test')scrollTo(0,0)}
 function test(){
-  const t=S.test,el=$('test');sure=false;
-  if(!t){el.innerHTML=`<div class="two"><div class="stackv"><h2>Practice test</h2><p>A short mixed test: ${tq.filter(q=>q.o).length} multiple choice and ${tq.filter(q=>!q.o).length} numerical questions in ${TEST.minutes} minutes.</p><div><button class="btn" data-act="start">Start the test</button></div></div><ul class="list"><li>Correct answer: <b>+4</b></li><li>Wrong answer: <b>−1</b></li><li>Not attempted: <b>0</b></li><li>You can change answers until you submit. The clock keeps running if you leave the page.</li></ul></div>`;return}
-  if(!t.done){el.innerHTML=`<h2>Practice test</h2><div id="bar"><span id="clock" role="timer"></span><span id="left"></span><button class="btn" data-act="submit">Submit test</button></div>${tq.map((q,i)=>card(q,'t-','test',i+1)).join('')}<button class="btn" data-act="submit">Submit test</button>`;left();tick();return}
+  const t=S.test,el=$('test');sure=false;$('mocks').hidden=!!t&&!t.done;
+  if(!t){el.innerHTML=`<div class="two"><div class="stackv"><h2>Short mixed test</h2><p> ${tq.filter(q=>q.o).length} multiple choice and ${tq.filter(q=>!q.o).length} numerical questions in ${TEST.minutes} minutes.</p><div><button class="btn" data-act="start">Start the test</button></div></div><ul class="list"><li>Correct answer: <b>+4</b></li><li>Wrong answer: <b>−1</b></li><li>Not attempted: <b>0</b></li><li>You can change answers until you submit. The clock keeps running if you leave the page.</li></ul></div>`;return}
+  if(!t.done){el.innerHTML=`<h2>Short mixed test</h2><div id="bar"><span id="clock" role="timer"></span><span id="left"></span><button class="btn" data-act="submit">Submit test</button></div>${tq.map((q,i)=>card(q,'t-','test',i+1)).join('')}<button class="btn" data-act="submit">Submit test</button>`;left();tick();return}
   const c=tq.filter(q=>right(q,t.ans[q.id])).length,w=tq.filter(q=>has(t.ans[q.id])).length-c;
   el.innerHTML=`<div class="stackv" style="margin-bottom:32px"><h2>Your score</h2><div class="score">${4*c-w} / ${max}</div><p>${c} correct, ${w} wrong, ${tq.length-c-w} not attempted.</p><div><button class="btn" data-act="again">Take it again</button></div></div>${tq.map((q,i)=>card(q,'t-','review',i+1)).join('')}`}
 const left=()=>{const e=$('left');if(e)e.textContent=`${tq.filter(q=>has(S.test.ans[q.id])).length} of ${tq.length} answered`};
@@ -169,9 +169,13 @@ document.addEventListener('input',e=>{const c=e.target.closest('.q');if(!c)retur
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.q input'))e.target.closest('.q').querySelector('[data-act=check]')?.click()});
 $('fu').innerHTML='<option value="">All chapters</option>'+UNITS.map((u,i)=>`<option value="${i}">${esc(u)}</option>`).join('');
 $('fu').onchange=e=>{S.unit=e.target.value;save();bank()};$('fl').onchange=e=>{S.level=e.target.value;save();bank()};
+const mockUrl=m=>'test.html?paper='+encodeURIComponent(m.id);
 const papers=[...new Set(QUESTIONS.map(q=>q.src).filter(Boolean))];
 $('fs').innerHTML='<option value="">All questions</option>'+papers.map(p=>`<option>${esc(p)}</option>`).join('');$('fs').onchange=e=>{S.src=e.target.value;save();bank()};
-$('papers').innerHTML=papers.map(p=>`<div><p><b>${esc(p)}</b><br>${QUESTIONS.filter(q=>q.src===p).length} maths questions with solutions</p><button class="btn" data-act="paper" data-src="${esc(p)}" style="margin-top:10px">Solve this paper</button></div>`).join('');
+$('papers').innerHTML=papers.map(p=>`<div><p><b>${esc(p)}</b><br>${QUESTIONS.filter(q=>q.src===p).length} maths questions with solutions</p><button class="btn" data-act="paper" data-src="${esc(p)}" style="margin-top:10px">Solve this paper</button>${MOCKS.filter(m=>m.src===p).map(m=>` <a class="btn alt" href="${mockUrl(m)}" style="margin-top:10px">Take it as a timed test</a>`).join('')}</div>`).join('');
+// Mock tests run on their own page, test.html, which keeps its progress in localStorage.
+const mockState=m=>{try{const t=JSON.parse(localStorage.getItem('jee-mock-v1:'+m.id));return !t?'Start the mock test':t.done||Date.now()>=t.end?'See your result':'Resume the test'}catch{return 'Start the mock test'}};
+$('mocks').innerHTML='<h2>JEE Main mock test</h2><p>An exam-style screen with a countdown, question palette and mark for review. You get your score and full solutions at the end.</p>'+MOCKS.map(m=>{const n=QUESTIONS.filter(q=>q.src===m.src).length;return `<div class="q" style="margin-top:8px"><h3>${esc(m.src)}</h3><p class="soft">Mathematics: ${n} questions, ${m.minutes} minutes, ${n*4} marks</p><div><a class="btn" href="${mockUrl(m)}">${mockState(m)}</a></div></div>`}).join('');
 $('clear').onclick=()=>{S.ans={};S.open={};S.draft={};save();bank();potd()};
 
 $('units').innerHTML=UNITS.map((u,i)=>`<li><button data-act="unit" data-u="${i}"><span>${esc(u)}</span><span class="soft">${QUESTIONS.filter(q=>q.u===i).length}</span></button></li>`).join('');
