@@ -56,7 +56,7 @@ input[type=range]{width:100%;height:44px;accent-color:#fff;margin:0}
 .blue .todo{border-color:#ffb9c6}
 .q{border-top:2px solid var(--ink);padding:20px 0 28px;display:grid;gap:14px;overflow-wrap:anywhere}
 .meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--soft)}
-.qt{font-size:18px;max-width:none}.katex{font-size:1.1em}.fx{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.qt{white-space:pre-line;font-size:18px;max-width:none}.katex{font-size:1.1em}.fx{overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opts button{min-height:52px;padding:8px 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .opts button:hover:enabled{border-color:var(--link)}.opts button:disabled{cursor:default}
@@ -91,7 +91,7 @@ label{display:grid;gap:4px;font-size:15px}
 <div class="stackv"><h2>Notices</h2><div id="notices"></div></div></div></section>
 <section class="band pink"><div class="in stackv"><h2>Study material</h2><div class="tiles">
 <a href="#assignments"><h3>Assignments</h3><span>Chapter-wise practice sheets</span></a><a href="#papers"><h3>Exam papers</h3><span>Past JEE Main and Advanced papers</span></a><a href="#lectures"><h3>Lectures</h3><span>Video lessons by chapter</span></a>
-<a href="#books"><h3>Books</h3><span>What to read, and for what</span></a><a href="#practice-test"><h3>Practice test</h3><span>A JEE Main mock test and a short mixed test</span></a><a href="#formula-sheets"><h3>Formula sheets</h3><span>Quick revision before a test</span></a></div></div></section>
+<a href="#books"><h3>Books</h3><span>What to read, and for what</span></a><a href="#practice-test"><h3>Practice test</h3><span>JEE Main and Advanced mock tests, and a short mixed test</span></a><a href="#formula-sheets"><h3>Formula sheets</h3><span>Quick revision before a test</span></a></div></div></section>
 <section class="band"><div class="in stackv"><h2>Practise by chapter</h2><p class="soft">The 14 mathematics units of the JEE Main syllabus.</p><ul class="units" id="units"></ul></div></section>
 </div>
 <div data-v="question-bank" hidden><section class="band"><div class="in"><h2>Question bank</h2>
@@ -119,14 +119,16 @@ const blank=()=>({ans:{},open:{},draft:{},unit:'',level:'',src:'',test:null});
 let S=blank();const KEY='jee-maths-v1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const byId=id=>QUESTIONS.find(q=>q.id===id);
-const right=(q,a)=>q.o?a===q.a:a!=null&&String(a).trim()!==''&&Number(a)===q.a;
+const multi=q=>Array.isArray(q.a);
+const right=(q,a)=>multi(q)?has(a)&&String(a)===String(q.a):q.o?a===q.a:has(a)&&(q.range?+a>=q.range[0]&&+a<=q.range[1]:Number(a)===q.a);
 const has=a=>a!=null&&String(a).trim()!=='';
-const key=q=>q.o?q.o[q.a]:'$'+q.a+'$';
+const key=q=>multi(q)?q.a.map(i=>'('+'ABCD'[i]+')').join(', '):q.o?q.o[q.a]:'$'+q.a+'$';
 
 // p: prefix that keeps ids unique; mode: 'learn' shows the result at once, 'test' only stores, 'review' is locked
 function card(q,p,mode,n){
   const t=S.test,a=mode==='learn'?S.ans[q.id]:t.ans[q.id],done=mode==='review'||mode==='learn'&&has(a),show=mode==='review'||mode==='learn'&&S.open[q.id];
-  const opts=q.o?`<div class="opts">${q.o.map((o,i)=>`<button data-act="pick" data-i="${i}" ${done?'disabled':`aria-pressed="${a===i}"`} class="${done?(i===q.a?'yes':i===a?'no':''):a===i?'sel':''}">${tx(o)}</button>`).join('')}</div>`
+  const sel=S.draft[q.id]||[];
+  const opts=multi(q)?`<p class="soft">One or more options are correct.</p><div class="opts">${q.o.map((o,i)=>`<button data-act="toggle" data-i="${i}" ${done?'disabled':`aria-pressed="${sel.includes(i)}"`} class="${done?(q.a.includes(i)?'yes':a.includes(i)?'no':''):sel.includes(i)?'sel':''}"><b>(${'ABCD'[i]})</b> ${tx(o)}</button>`).join('')}</div>${done?`<p class="soft">You chose ${a.map(i=>'('+'ABCD'[i]+')').join(', ')}.</p>`:'<div><button class="btn" data-act="check">Check</button></div>'}`:q.o?`<div class="opts">${q.o.map((o,i)=>`<button data-act="pick" data-i="${i}" ${done?'disabled':`aria-pressed="${a===i}"`} class="${done?(i===q.a?'yes':i===a?'no':''):a===i?'sel':''}">${tx(o)}</button>`).join('')}</div>`
    :`<div class="row"><label for="${p+q.id}">Numerical answer<input type="text" inputmode="decimal" autocomplete="off" id="${p+q.id}" value="${esc(has(a)?a:S.draft[q.id]||'')}" ${done?'disabled':''} size="10"></label>${mode==='learn'&&!done?'<button class="btn" data-act="check" style="align-self:end">Check</button>':''}</div>`;
   const res=done?`<p class="${right(q,a)?'good':'bad'}">${right(q,a)?'Correct':has(a)?'Not correct. The answer is '+tx(key(q)):'Not attempted. The answer is '+tx(key(q))}</p>`:'';
   return `<article class="q" data-q="${q.id}" data-p="${p}" data-m="${mode}"><div class="meta"><span>${n?'Question '+n:esc(UNITS[q.u])}</span><span>${n?esc(UNITS[q.u]):q.l+' level'}</span>${q.src?`<span>${esc(q.src)}</span>`:''}</div><p class="qt">${tx(q.q)}</p>${opts}<div role="status">${res}</div>${mode==='learn'?`<div class="row"><button class="btn alt" data-act="sol" aria-expanded="${!!show}">${show?'Hide':'Show'} solution</button>${done?'<button class="btn alt" data-act="retry">Try again</button>':''}</div>`:''}${show?`<p class="sol">${tx(q.s)}</p>`:''}</article>`}
@@ -160,7 +162,9 @@ document.addEventListener('click',e=>{
   const q=byId(c.dataset.q),m=c.dataset.m;
   if(m==='test'){S.test.ans[q.id]=S.test.ans[q.id]===+b.dataset.i?null:+b.dataset.i;save();left();c.querySelectorAll('.opts button').forEach((x,i)=>{const on=S.test.ans[q.id]===i;x.className=on?'sel':'';x.setAttribute('aria-pressed',on)});return}
   if(act==='pick')S.ans[q.id]=+b.dataset.i;
-  if(act==='check'){const v=$(c.dataset.p+q.id).value.trim();if(v===''||isNaN(v)){c.querySelector('[role=status]').textContent='Enter a number first.';return}S.ans[q.id]=v}
+  if(act==='toggle'){const l=S.draft[q.id]||[];S.draft[q.id]=l.includes(+b.dataset.i)?l.filter(x=>x!==+b.dataset.i):[...l,+b.dataset.i].sort();save();potd();bank();document.querySelector(`[data-p="${c.dataset.p}"][data-q="${q.id}"] [data-act="toggle"][data-i="${b.dataset.i}"]`)?.focus({preventScroll:true});return}
+  if(act==='check'&&multi(q)){if(!has(S.draft[q.id])){c.querySelector('[role=status]').textContent='Choose at least one option first.';return}S.ans[q.id]=S.draft[q.id]}
+  else if(act==='check'){const v=$(c.dataset.p+q.id).value.trim();if(v===''||isNaN(v)){c.querySelector('[role=status]').textContent='Enter a number first.';return}S.ans[q.id]=v}
   if(act==='sol')S.open[q.id]=!S.open[q.id];
   if(act==='retry'){delete S.ans[q.id];delete S.open[q.id];delete S.draft[q.id]}
   save();const p=c.dataset.p;potd();bank();
@@ -170,12 +174,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.q
 $('fu').innerHTML='<option value="">All chapters</option>'+UNITS.map((u,i)=>`<option value="${i}">${esc(u)}</option>`).join('');
 $('fu').onchange=e=>{S.unit=e.target.value;save();bank()};$('fl').onchange=e=>{S.level=e.target.value;save();bank()};
 const mockUrl=m=>'test.html?paper='+encodeURIComponent(m.id);
-const papers=[...new Set(QUESTIONS.map(q=>q.src).filter(Boolean))];
+const adv=s=>s.startsWith('JEE Advanced');
+const papers=[...new Set(QUESTIONS.map(q=>q.src).filter(Boolean))].sort((a,b)=>adv(b)-adv(a)); // JEE Advanced first
 $('fs').innerHTML='<option value="">All questions</option>'+papers.map(p=>`<option>${esc(p)}</option>`).join('');$('fs').onchange=e=>{S.src=e.target.value;save();bank()};
 $('papers').innerHTML=papers.map(p=>`<div><p><b>${esc(p)}</b><br>${QUESTIONS.filter(q=>q.src===p).length} maths questions with solutions</p><button class="btn" data-act="paper" data-src="${esc(p)}" style="margin-top:10px">Solve this paper</button>${MOCKS.filter(m=>m.src===p).map(m=>` <a class="btn alt" href="${mockUrl(m)}" style="margin-top:10px">Take it as a timed test</a>`).join('')}</div>`).join('');
 // Mock tests run on their own page, test.html, which keeps its progress in localStorage.
 const mockState=m=>{try{const t=JSON.parse(localStorage.getItem('jee-mock-v1:'+m.id));return !t?'Start the mock test':t.done||Date.now()>=t.end?'See your result':'Resume the test'}catch{return 'Start the mock test'}};
-$('mocks').innerHTML='<h2>JEE Main mock test</h2><p>An exam-style screen with a countdown, question palette and mark for review. You get your score and full solutions at the end.</p>'+MOCKS.map(m=>{const n=QUESTIONS.filter(q=>q.src===m.src).length;return `<div class="q" style="margin-top:8px"><h3>${esc(m.src)}</h3><p class="soft">Mathematics: ${n} questions, ${m.minutes} minutes, ${n*4} marks</p><div><a class="btn" href="${mockUrl(m)}">${mockState(m)}</a></div></div>`}).join('');
+const mockList=l=>l.map(m=>{const n=QUESTIONS.filter(q=>q.src===m.src).length,k=m.sections?m.sections.reduce((s,x)=>s+x[0]*x[1],0):n*4;return `<div class="q" style="margin-top:8px"><h3>${esc(m.src)}</h3><p class="soft">Mathematics: ${n} questions, ${m.minutes} minutes, ${k} marks</p><div><a class="btn" href="${mockUrl(m)}">${mockState(m)}</a></div></div>`}).join('');
+$('mocks').innerHTML='<h2>JEE Advanced mock tests</h2><p>An exam-style screen with a countdown, question palette and mark for review, using the marking of the real paper, with partial marks. You get your score and full solutions at the end.</p>'+mockList(MOCKS.filter(m=>adv(m.src)))+'<h2 style="margin-top:24px">JEE Main mock tests</h2><p>The same screen, with JEE Main marking.</p>'+mockList(MOCKS.filter(m=>!adv(m.src)));
 $('clear').onclick=()=>{S.ans={};S.open={};S.draft={};save();bank();potd()};
 
 $('units').innerHTML=UNITS.map((u,i)=>`<li><button data-act="unit" data-u="${i}"><span>${esc(u)}</span><span class="soft">${QUESTIONS.filter(q=>q.u===i).length}</span></button></li>`).join('');
