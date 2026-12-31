@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>JEE Main maths mock test | Saheb Sir</title>
-<meta name="description" content="Timed JEE Main maths mock test with an exam-style screen, question palette, score and full solutions, by Saheb Sir.">
+<title>JEE maths mock test | Saheb Sir</title>
+<meta name="description" content="Timed JEE Main and Advanced maths mock tests with an exam-style screen, question palette, score and full solutions, by Saheb Sir.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=STIX+Two+Text:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -51,13 +51,14 @@ label.name{display:grid;gap:4px}input[type=text]{min-height:46px;padding:8px 12p
 .main{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .tabs{display:flex;gap:8px;padding:12px 20px;border-bottom:1px solid var(--line);align-items:center}
 .tabs button{white-space:nowrap;flex:none;border:1.5px solid var(--line);border-radius:4px;background:none;padding:6px 14px;min-height:44px;color:var(--link)}.tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.tabs #pal{margin-left:auto}
+.tabs #pal{margin-left:auto;position:sticky;right:0;background:var(--bg)}
 .qbox{overflow:auto;padding:18px 20px 28px;font-size:var(--fs)}
 .qhead{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline;justify-content:space-between;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
 .qhead .soft{font-size:15px}
-.qt{max-width:80ch;overflow-x:auto;overflow-y:hidden;padding:4px 0}.katex{font-size:1.1em}
+.qt{white-space:pre-line;max-width:80ch;overflow-x:auto;overflow-y:hidden;padding:4px 0}.katex{font-size:1.1em}
 .opts{border:0;margin:14px 0 0;padding:0;display:grid;gap:4px;max-width:80ch}
 .opts label{display:flex;gap:14px;align-items:center;min-height:52px;padding:6px 10px;border-radius:4px;cursor:pointer}.opts label:hover{background:var(--panel)}
+.opts label>b{flex:none}
 .opts input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--link)}
 .num{margin-top:18px;display:grid;gap:12px;justify-items:start}.num input{width:204px;font-size:20px}
 .pad{display:grid;grid-template-columns:repeat(3,64px);gap:6px}.pad button{height:46px;border:1.5px solid var(--line);border-radius:4px;background:var(--panel);font-weight:600;font-size:18px}
@@ -96,20 +97,28 @@ const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}
 const M=MOCKS.find(m=>m.id===new URLSearchParams(location.search).get('paper'))||MOCKS[0];
 const all=QUESTIONS.filter(q=>q.src===M.src);
 // Section A is multiple choice, Section B is numerical.
-const SECS=[['Section A',all.filter(q=>q.o)],['Section B',all.filter(q=>!q.o)]].filter(s=>s[1].length);
+// A paper with its own sections (JEE Advanced) takes its questions in order. Each entry is [name, questions, plus, minus].
+let at=0;
+const SECS=M.sections?M.sections.map(([n,p,m],i)=>['Section '+(i+1),all.slice(at,at+=n),p,m]):[['Section A',all.filter(q=>q.o),4,1],['Section B',all.filter(q=>!q.o),4,1]].filter(s=>s[1].length);
 const qs=SECS.flatMap(s=>s[1]),secOf=i=>SECS.findIndex(s=>s[1].includes(qs[i]));
 const KEY='jee-mock-v1:'+M.id;
-const PLUS=4,MINUS=1;
+const plus=q=>SECS.find(s=>s[1].includes(q))[2],minus=q=>SECS.find(s=>s[1].includes(q))[3];
+const multi=q=>Array.isArray(q.a),label=i=>M.sections?'('+'ABCD'[i]+')':i+1+')';
+const kindName=q=>multi(q)?'One or more correct':q.o?'Multiple choice':'Numerical';
+const signed=n=>n<0?'−'+-n:n>0?'+'+n:'0',num=n=>n<0?'−'+-n:n;
+document.title=M.src+' maths mock test | Saheb Sir';
 
 // T.saved holds answers that count. T.work is the choice on screen, which counts only once it is saved.
 let T=load(KEY),D={size:18,...load('jee-mock-display')},filter='all',last=Date.now();
 const save=()=>store(KEY,T);
-const has=v=>v!=null&&String(v).trim()!==''&&!isNaN(v);
-const right=q=>has(T.saved[q.id])&&Number(T.saved[q.id])===q.a;
+const has=v=>Array.isArray(v)?v.length>0:v!=null&&String(v).trim()!==''&&!isNaN(v);
+const right=q=>{const v=T.saved[q.id];return has(v)&&(multi(q)?v.length===q.a.length&&v.every(i=>q.a.includes(i)):q.range?+v>=q.range[0]&&+v<=q.range[1]:Number(v)===q.a)};
+// JEE Advanced partial marks: one mark for each right option chosen, if no wrong option is chosen.
+const pts=q=>{const v=T.saved[q.id];return !has(v)?0:right(q)?plus(q):multi(q)&&v.every(i=>q.a.includes(i))?v.length:-minus(q)};
 const status=q=>{const h=has(T.saved[q.id]),m=T.mark[q.id];return m?h?'am':'m':h?'a':T.seen[q.id]?'n':'v'};
 const NAMES={a:'Answered',n:'Not answered',v:'Not visited',m:'Marked for review',am:'Answered and marked for review'};
 const count=l=>{const c={a:0,n:0,v:0,m:0,am:0};l.forEach(q=>c[status(q)]++);return c};
-const dirty=()=>{const s=T.saved[qs[T.i].id];return has(T.work)?!has(s)||Number(s)!==Number(T.work):has(s)};
+const dirty=()=>{const s=T.saved[qs[T.i].id];return has(T.work)?!has(s)||(Array.isArray(s)?s.join()!==T.work.join():Number(s)!==Number(T.work)):has(s)};
 const hms=s=>[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':');
 const ms=s=>`${Math.floor(s/60)} min ${Math.floor(s%60)} s`;
 let tt;const toast=t=>{$('toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4000)};
@@ -122,8 +131,10 @@ const top_=clock=>`<div class="top"><a class="brand" href="./#practice-test">Sah
 function intro(){
   $('app').innerHTML=top_()+`<main class="page"><div><h1>${esc(M.src)}</h1><p class="soft">Mathematics mock test. This is a practice test by Saheb Sir, not an official exam.</p></div>
   <h2>Instructions</h2><ol>
-  <li>The test has <b>${qs.length} questions</b> and lasts <b>${M.minutes} minutes</b>: ${SECS.map(([n,l])=>`${n} has ${l.length} ${l[0].o?'multiple choice':'numerical'} questions`).join(', and ')}.</li>
-  <li>A correct answer gets <b>+${PLUS}</b>, a wrong answer gets <b>−${MINUS}</b> and an unattempted question gets <b>0</b>.</li>
+  <li>The test has <b>${qs.length} questions</b> and lasts <b>${M.minutes} minutes</b>: ${SECS.map(([n,l])=>`${n} has ${l.length} ${multi(l[0])?'“one or more correct”':l[0].o?'multiple choice':'numerical'} questions`).join(', ').replace(/, (?!.*, )/,', and ')}.</li>
+  ${M.sections?`<li>Marks: ${SECS.map(([n,,p,m])=>`${n} gives <b>+${p}</b> for a correct answer and <b>${signed(-m)}</b> for a wrong one`).join('. ')}. An unattempted question gets <b>0</b>.</li>
+  <li>In a “one or more correct” question, choose every correct option for full marks. If you choose only some of them and no wrong option, you get <b>+1</b> for each one. Any wrong option gives <b>−1</b>.</li>
+  ${qs.some(q=>q.range)?'<li>If a numerical answer has more than two decimal places, round it off to two.</li>':''}`:'<li>A correct answer gets <b>+4</b>, a wrong answer gets <b>−1</b> and an unattempted question gets <b>0</b>.</li>'}
   <li>The clock at the top shows the time left. At zero, the test is submitted by itself. The clock keeps running if you close the page, and you can come back on the same device.</li>
   <li><b>Save &amp; Next</b> saves your answer and opens the next question. <b>An answer that is not saved does not count.</b></li>
   <li><b>Save &amp; Mark for Review</b> and <b>Mark for Review &amp; Next</b> flag a question so you can return to it. An answer you chose is saved and counts.</li>
@@ -147,12 +158,13 @@ function paint(){ // tabs and palette
   const k=document.activeElement?.dataset?.k,s=secOf(T.i),l=SECS[s][1],c=count(l),open=!$('side').hidden;
   $('tabs').innerHTML=SECS.map(([n,q],i)=>`<button data-act="sec" data-k="s${i}" data-i="${i}" aria-pressed="${i===s}">${n} <span aria-label="${q.filter(x=>has(T.saved[x.id])).length} of ${q.length} answered">(${q.filter(x=>has(T.saved[x.id])).length}/${q.length})</span></button>`).join('')+`<button id="pal" data-act="panel" data-k="pal" aria-expanded="${open}" aria-controls="side">${open?'Hide palette':'Palette'}</button>`;
   $('side').innerHTML=`<button class="btn alt" id="close" data-act="panel">Close palette</button><ul class="key">${['a','n','v','m','am'].map(x=>`<li><span class="st ${x}">${c[x]}</span>${NAMES[x]}${x==='am'?' (counts)':''}</li>`).join('')}</ul><h3>${SECS[s][0]}</h3><div class="grid">${l.map(q=>{const i=qs.indexOf(q),st=status(q);return`<button class="st ${st}" data-act="jump" data-k="q${i}" data-i="${i}" aria-label="Question ${i+1}, ${NAMES[st].toLowerCase()}" ${i===T.i?'aria-current="true"':''}>${i+1}</button>`}).join('')}</div>`;
-  if(k)document.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})}
+  if(k)document.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true});
+  const tab=$('tabs').children[s];$('tabs').scrollLeft=tab.offsetLeft-$('tabs').offsetLeft-60}
 
 function question(){
   const q=qs[T.i];
-  $('qbox').innerHTML=`<div class="qhead"><h2>Question ${T.i+1}</h2><span class="soft">${q.o?'Multiple choice':'Numerical'}: +${PLUS} correct, −${MINUS} wrong</span></div><div class="qt" id="qt">${tx(q.q)}</div>`+
-  (q.o?`<fieldset class="opts" aria-labelledby="qt">${q.o.map((o,i)=>`<label><input type="radio" name="o" value="${i}" ${T.work===i?'checked':''}><b>${i+1})</b><span>${tx(o)}</span></label>`).join('')}</fieldset>`
+  $('qbox').innerHTML=`<div class="qhead"><h2>Question ${T.i+1}</h2><span class="soft">${kindName(q)}: +${plus(q)} correct, ${signed(-minus(q))} wrong${multi(q)?', partial marks':''}</span></div><div class="qt" id="qt">${tx(q.q)}</div>`+
+  (q.o?`<fieldset class="opts" aria-labelledby="qt">${q.o.map((o,i)=>`<label><input type="${multi(q)?'checkbox':'radio'}" name="o" value="${i}" ${(multi(q)?T.work?.includes(i):T.work===i)?'checked':''}><b>${label(i)}</b><span>${tx(o)}</span></label>`).join('')}</fieldset>`
   :`<div class="num"><label class="name" for="na">Your answer<input type="text" id="na" inputmode="none" autocomplete="off" value="${esc(T.work??'')}"></label><div class="pad">${[1,2,3,4,5,6,7,8,9,'−',0,'.'].map(x=>`<button data-act="key" data-c="${x==='−'?'-':x}" ${x==='−'?'aria-label="minus"':x==='.'?'aria-label="decimal point"':''}>${x}</button>`).join('')}<button data-act="del" style="grid-column:1/-1">Backspace</button></div></div>`);
   $('qbox').scrollTop=0}
 
@@ -176,18 +188,18 @@ function finish(){
   if($('dlg').open)$('dlg').close();
   $('toast').textContent='';T.done=true;T.used=Math.min(Date.now(),T.end)-T.start;save();filter='all';result();scrollTo(0,0)}
 
-const tally=l=>{const c=l.filter(right).length,w=l.filter(q=>has(T.saved[q.id])).length-c;return{c,w,u:l.length-c-w,m:PLUS*c-MINUS*w,t:l.reduce((s,q)=>s+(T.spent[q.id]||0),0)}};
-const kind=q=>right(q)?'c':has(T.saved[q.id])?'w':'u';
+const tally=l=>{const n=k=>l.filter(q=>kind(q)===k).length;return{c:n('c'),p:n('p'),w:n('w'),u:n('u'),m:l.reduce((s,q)=>s+pts(q),0),max:l.reduce((s,q)=>s+plus(q),0),t:l.reduce((s,q)=>s+(T.spent[q.id]||0),0)}};
+const kind=q=>right(q)?'c':!has(T.saved[q.id])?'u':pts(q)>0?'p':'w';
 function result(){
-  const r=tally(qs),tot=qs.length*PLUS;
+  const r=tally(qs),part=qs.some(multi);
   $('app').innerHTML=top_()+`<main class="page"><div><h1>Your result</h1><p class="soft">${T.name?esc(T.name)+', ':''}${esc(M.src)}, Mathematics</p></div>
-  <div class="score">${r.m<0?'−'+-r.m:r.m} / ${tot}</div><p>${r.c} correct, ${r.w} wrong, ${r.u} not attempted. Accuracy ${r.c+r.w?Math.round(100*r.c/(r.c+r.w))+'%':'not available'}. Time used: ${ms(T.used/1e3)}.</p>
-  <div class="scroll"><table><tr><th>Section</th><th>Marks</th><th>Correct</th><th>Wrong</th><th>Not attempted</th><th>Time</th></tr>${SECS.map(([n,l])=>{const x=tally(l);return`<tr><td>${n}</td><td>${x.m<0?'−'+-x.m:x.m} / ${l.length*PLUS}</td><td>${x.c}</td><td>${x.w}</td><td>${x.u}</td><td>${ms(x.t)}</td></tr>`}).join('')}</table></div>
+  <div class="score">${num(r.m)} / ${r.max}</div><p>${r.c} correct, ${part?r.p+' partly correct, ':''}${r.w} wrong, ${r.u} not attempted. Accuracy ${r.c+r.p+r.w?Math.round(100*r.c/(r.c+r.p+r.w))+'%':'not available'}. Time used: ${ms(T.used/1e3)}.</p>
+  <div class="scroll"><table><tr><th>Section</th><th>Marks</th><th>Correct</th>${part?'<th>Partly correct</th>':''}<th>Wrong</th><th>Not attempted</th><th>Time</th></tr>${SECS.map(([n,l])=>{const x=tally(l);return`<tr><td>${n}</td><td>${num(x.m)} / ${x.max}</td><td>${x.c}</td>${part?`<td>${x.p}</td>`:''}<td>${x.w}</td><td>${x.u}</td><td>${ms(x.t)}</td></tr>`}).join('')}</table></div>
   <div class="row"><button class="btn" data-act="again">Take it again</button><a class="btn alt" href="./#practice-test">Back to the site</a></div>
-  <h2>Review with solutions</h2><div class="row" role="group" aria-label="Show">${[['all','All',qs.length],['w','Wrong',r.w],['u','Not attempted',r.u],['c','Correct',r.c]].map(([k,n,c])=>`<button class="btn ${filter===k?'':'alt'}" data-act="filter" data-f="${k}" aria-pressed="${filter===k}">${n} (${c})</button>`).join('')}</div>
-  <div>${qs.map((q,i)=>{const k=kind(q),v=T.saved[q.id];if(filter!=='all'&&filter!==k)return'';
-    return`<article class="rev"><div class="qhead" style="margin:0"><h3>Question ${i+1}</h3><span class="soft">${esc(UNITS[q.u])}, ${ms(T.spent[q.id]||0)}</span></div><div class="qt">${tx(q.q)}</div>${q.o?`<ol>${q.o.map((o,j)=>`<li class="${j===q.a?'yes':j===v?'no':''}"><span><b>${j+1})</b> ${tx(o)}</span>${j===q.a?`<span class="good">${j===v?'Your answer, correct':'Correct answer'}</span>`:j===v?'<span class="bad">Your answer</span>':''}</li>`).join('')}</ol>`:`<p>${has(v)?`Your answer: <b>${esc(v)}</b>. `:''}Correct answer: <b>${q.a}</b></p>`}
-    <p class="${k==='c'?'good':k==='w'?'bad':'soft'}">${{c:`Correct, +${PLUS}`,w:`Wrong, −${MINUS}`,u:'Not attempted, 0'}[k]}</p><details><summary>Show solution</summary><div class="sol">${tx(q.s)}</div></details></article>`}).join('')||'<p>No questions here.</p>'}</div></main>`}
+  <h2>Review with solutions</h2><div class="row" role="group" aria-label="Show">${[['all','All',qs.length],['w','Wrong',r.w],['u','Not attempted',r.u],['c','Correct',r.c],...(part?[['p','Partly correct',r.p]]:[])].map(([k,n,c])=>`<button class="btn ${filter===k?'':'alt'}" data-act="filter" data-f="${k}" aria-pressed="${filter===k}">${n} (${c})</button>`).join('')}</div>
+  <div>${qs.map((q,i)=>{const k=kind(q),v=T.saved[q.id],ok=j=>multi(q)?q.a.includes(j):j===q.a,mine=j=>multi(q)?has(v)&&v.includes(j):j===v;if(filter!=='all'&&filter!==k)return'';
+    return`<article class="rev"><div class="qhead" style="margin:0"><h3>Question ${i+1}</h3><span class="soft">${esc(UNITS[q.u])}, ${ms(T.spent[q.id]||0)}</span></div><div class="qt">${tx(q.q)}</div>${q.o?`<ol>${q.o.map((o,j)=>`<li class="${ok(j)?'yes':mine(j)?'no':''}"><span><b>${label(j)}</b> ${tx(o)}</span>${ok(j)?`<span class="good">${mine(j)?'Your answer, correct':'Correct answer'}</span>`:mine(j)?'<span class="bad">Your answer</span>':''}</li>`).join('')}</ol>`:`<p>${has(v)?`Your answer: <b>${esc(v)}</b>. `:''}Correct answer: <b>${q.a}</b>${q.range?` (${q.range[0]} to ${q.range[1]} is accepted)`:''}</p>`}
+    <p class="${k==='c'||k==='p'?'good':k==='w'?'bad':'soft'}">${{c:'Correct',p:'Partly correct',w:'Wrong',u:'Not attempted'}[k]}, ${signed(pts(q))}</p><details><summary>Show solution</summary><div class="sol">${tx(q.s)}</div></details></article>`}).join('')||'<p>No questions here.</p>'}</div></main>`}
 
 function tick(){
   const now=Date.now(),d=Math.min((now-last)/1e3,2);last=now;
@@ -213,7 +225,9 @@ const act={
   theme(){const dark=D.theme?D.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;D.theme=dark?'light':'dark';display()}};
 document.addEventListener('click',e=>{
   // Clicking the chosen option again takes the choice away.
-  if(e.target.name==='o'){const i=+e.target.value;if(T.work===i){T.work=null;e.target.checked=false}else T.work=i;return save()}
+  if(e.target.name==='o'){const i=+e.target.value;
+    if(multi(qs[T.i])){const l=(T.work||[]).filter(x=>x!==i);if(e.target.checked)l.push(i);T.work=l.length?l.sort():null;return save()}
+    if(T.work===i){T.work=null;e.target.checked=false}else T.work=i;return save()}
   const b=e.target.closest('[data-act]');if(b)act[b.dataset.act](b)});
 document.addEventListener('input',e=>{if(e.target.id==='na')type(e.target.value.replace('−','-'))});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='na')act['next-save']()});
