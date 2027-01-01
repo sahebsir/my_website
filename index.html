@@ -71,7 +71,8 @@ label{display:grid;gap:4px;font-size:15px}
 .picked{border-top:2px solid var(--ink);padding-top:18px}
 .filters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:24px 0}
 .sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:36px 48px;margin-top:32px}
-.sheets dl{margin:12px 0 0;border-top:2px solid var(--ink)}.sheets dl div{border-bottom:1px solid var(--line);padding:10px 0}dt{color:var(--soft);font-size:15px}dd{margin:0}
+.chap a{display:flex;align-items:center;min-height:46px;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.chap a:hover{color:var(--link)}
+.sheets h3{line-height:1.5}.sheets .fx{padding:6px 0 12px}.sheets dl{margin:12px 0 0;border-top:2px solid var(--ink)}.sheets dl div{border-bottom:1px solid var(--line);padding:10px 0}dt{color:var(--soft);font-size:15px}dd{margin:0}
 .list{list-style:none;margin:14px 0 0;padding:0;border-top:2px solid var(--ink)}.list li{padding:14px 0;border-bottom:1px solid var(--line)}
 #photo img{display:block;width:100%;max-width:400px;height:auto;border-radius:4px}
 [hidden],.live .todo,.live .draft{display:none!important}
@@ -99,7 +100,7 @@ label{display:grid;gap:4px;font-size:15px}
 <div data-v="question-bank" hidden><section class="band"><div class="in"><h2>Question bank</h2>
 <div class="filters"><label for="fu">Chapter<select id="fu"></select></label><label for="fl">Level<select id="fl"><option value="">All levels</option><option>Main</option><option>Advanced</option></select></label><label for="fs">Paper<select id="fs"></select></label><p id="count" class="soft" role="status"></p><button class="btn alt" id="clear">Clear my answers</button></div><div id="qs"></div></div></section></div>
 <div data-v="practice-test" hidden><section class="band"><div class="in"><div id="mocks" class="stackv"></div></div></section></div>
-<div data-v="formula-sheets" hidden><section class="band"><div class="in"><h2>Formula sheets</h2><div class="sheets" id="sheets"></div></div></section></div>
+<div data-v="formula-sheets" hidden><section class="band"><div class="in stackv" id="sheets"></div></section></div>
 <div data-v="resources" hidden><section class="band"><div class="in stackv"><h2>Resources</h2></div></section>
 <section class="band pink" id="s-assignments"><div class="in two"><div class="stackv"><h3>Assignments</h3><p>Until the PDF sheets are up, every chapter in the question bank works as a short assignment.</p><div><a class="btn" href="#question-bank">Go to the question bank</a></div></div><div id="assignments"></div></div></section>
 <section class="band" id="s-lectures"><div class="in two"><div class="stackv"><h3>Lectures</h3><p>Video lessons, grouped by chapter.</p></div><div id="lectures"></div></div></section>
@@ -110,8 +111,8 @@ label{display:grid;gap:4px;font-size:15px}
 </main>
 <footer class="band blue"><div class="in two"><div class="stackv"><h2>Stuck on a problem?</h2><p>Send the question and your attempt.</p></div><div class="row" id="contact"></div></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<!-- GitHub Pages lets browsers reuse files for 10 minutes. A new address on each visit makes them fetch the latest content.js. -->
-<script>document.write('<script src="content.js?t='+Date.now()+'"><\/script>')</script>
+<!-- GitHub Pages lets browsers reuse files for 10 minutes. A new address on each visit makes them fetch the latest content.js and formulas.js. -->
+<script>for(const f of ['content.js','formulas.js'])document.write('<script src="'+f+'?t='+Date.now()+'"><\/script>')</script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const K=s=>window.katex?katex.renderToString(s,{throwOnError:false}):esc(s);
@@ -197,7 +198,13 @@ function picker(){
 $('clear').onclick=()=>{S.ans={};S.open={};S.draft={};save();bank();potd()};
 
 $('units').innerHTML=UNITS.map((u,i)=>`<li><button data-act="unit" data-u="${i}"><span>${esc(u)}</span><span class="soft">${QUESTIONS.filter(q=>q.u===i).length}</span></button></li>`).join('');
-$('sheets').innerHTML=FORMULAS.map(([h,l])=>`<section><h3>${tx(h)}</h3><dl>${l.map(([n,f])=>`<div><dt>${tx(n)}</dt><dd class="fx">${K(f)}</dd></div>`).join('')}</dl></section>`).join('');
+// Formula sheets: #formula-sheets lists the chapters, #formula-sheets/circles opens one. The content is in formulas.js.
+const line=f=>f.includes('$')||!/[\\^_=(]/.test(f)?tx(f):K('\\displaystyle '+f);
+function sheet(id){
+  const i=SHEETS.findIndex(c=>c.id===id),c=SHEETS[i],go=(c,t)=>c?`<a class="btn alt" href="#formula-sheets/${c.id}">${t}: ${esc(c.name)}</a>`:'';
+  if(!c){$('sheets').innerHTML=`<h2>Formula sheets</h2><p class="soft">Choose a chapter.</p><ul class="units chap">${SHEETS.map(c=>`<li><a href="#formula-sheets/${c.id}">${esc(c.name)}</a></li>`).join('')}</ul>`;return}
+  const groups=[];for(const x of c.rows)typeof x==='string'?groups.push([x]):groups.at(-1).push(x);
+  $('sheets').innerHTML=`<p><a href="#formula-sheets">All chapters</a></p><h2>${esc(c.name)}</h2>${c.note?`<p class="soft">${esc(c.note)}</p>`:''}<div class="sheets">${groups.map(([h,...l])=>`<section><h3>${tx(h)}</h3><dl>${l.map(([n,...f])=>`<div><dt>${tx(n)}</dt>${f.map(x=>`<dd class="fx">${line(x)}</dd>`).join('')}</div>`).join('')}</dl></section>`).join('')}</div><div class="row">${go(SHEETS[i-1],'Previous')}${go(SHEETS[i+1],'Next')}</div>`}
 const links=(l,t)=>l.length?`<ul class="list">${l.map(x=>`<li><a href="${safe(x.url)}">${esc(x.title)}</a><br>${esc(x.unit)}</li>`).join('')}</ul>`:todo(t);
 $('assignments').innerHTML=links(SITE.assignments,'assignment PDFs');$('lectures').innerHTML=links(SITE.lectures,'lecture video links');
 $('notices').innerHTML=SITE.notices.length?`<ul class="list">${SITE.notices.map(n=>`<li><b>${esc(n.date)}</b><br>${esc(n.text)}</li>`).join('')}</ul>`:todo('batch dates, test dates or new uploads');
@@ -238,8 +245,9 @@ fig.addEventListener('touchstart',e=>{if(e.target.closest('#P'))e.preventDefault
 
 let view='home';
 function route(){
-  const h=location.hash.slice(1),sub=$('s-'+h),v=sub?'resources':document.querySelector(`[data-v="${CSS.escape(h)}"]`)?h:'home';view=v;
+  const [h,part]=location.hash.slice(1).split('/'),sub=$('s-'+h),v=sub?'resources':document.querySelector(`[data-v="${CSS.escape(h)}"]`)?h:'home';view=v;
   document.querySelectorAll('[data-v]').forEach(x=>x.hidden=x.dataset.v!==v);
+  if(v==='formula-sheets')sheet(part);
   document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+v){a.setAttribute('aria-current','page');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-60}else a.removeAttribute('aria-current')});
   sub?sub.scrollIntoView():scrollTo(0,0)}
 addEventListener('hashchange',route);addEventListener('pageshow',e=>{if(e.persisted)picker()});

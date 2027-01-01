@@ -677,13 +677,5 @@ const MOCKS = [
 // No longer shown on the site. Older copies of index.html saved in browsers still read this line. Safe to delete later.
 const TEST = { minutes: 25, ids: [] };
 
-const FORMULAS = [
-["Quadratics",[["Sum and product of roots",r`\alpha+\beta=-\tfrac ba,\quad \alpha\beta=\tfrac ca`],["Nature of roots",r`D=b^2-4ac`],["Difference of roots",r`|\alpha-\beta|=\tfrac{\sqrt D}{|a|}`]]],
-["Sequences and series",[["AP, sum of n terms",r`S_n=\tfrac n2\,[2a+(n-1)d]`],["GP, sum to infinity",r`S_\infty=\tfrac a{1-r},\ |r|<1`],["Sum of squares",r`\sum n^2=\tfrac{n(n+1)(2n+1)}6`]]],
-["Binomial theorem",[["General term",r`T_{r+1}=\tbinom nr a^{n-r}b^r`],["Sum of coefficients",r`\sum_{r=0}^n\tbinom nr=2^n`],["Pascal's rule",r`\tbinom nr+\tbinom n{r-1}=\tbinom{n+1}r`]]],
-["Limits",[["Sine limit",r`\lim_{x\to0}\tfrac{\sin x}x=1`],["Exponential limit",r`\lim_{x\to0}\tfrac{e^x-1}x=1`],[r`Form $1^\infty$`,r`\lim f^{\,g}=e^{\lim g(f-1)}`]]],
-["Integrals",[["Reflection property",r`\int_a^b\! f(x)dx=\int_a^b\! f(a+b-x)dx`],["By parts",r`\int u\,dv=uv-\int v\,du`],["Inverse tangent form",r`\int\!\tfrac{dx}{x^2+a^2}=\tfrac1a\tan^{-1}\tfrac xa+C`]]],
-["Parabola $y^2=4ax$",[["Point with parameter t",r`(at^2,\,2at)`],["Tangent at t",r`ty=x+at^2`],["Focal chord",r`t_1t_2=-1`]]],
-["Vectors and 3D",[["Scalar triple product",r`[\vec a\,\vec b\,\vec c]=\vec a\cdot(\vec b\times\vec c)`],["Vector triple product",r`\vec a\times(\vec b\times\vec c)=(\vec a\cdot\vec c)\vec b-(\vec a\cdot\vec b)\vec c`],["Distance between skew lines",r`\tfrac{|(\vec a_2-\vec a_1)\cdot(\vec b_1\times\vec b_2)|}{|\vec b_1\times\vec b_2|}`]]],
-["Trigonometry",[["Double angle",r`\cos2x=1-2\sin^2x`],["Sum to product",r`\sin C+\sin D=2\sin\tfrac{C+D}2\cos\tfrac{C-D}2`],["Range",r`|a\sin x+b\cos x|\le\sqrt{a^2+b^2}`]]]
-];
+// The formula sheets are now in formulas.js. Older copies of index.html saved in browsers still read this line. Safe to delete later.
+const FORMULAS = [];
