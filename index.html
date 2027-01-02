@@ -62,7 +62,7 @@ input[type=range]{width:100%;height:44px;accent-color:#fff;margin:0}
 .opts button:hover:enabled{border-color:var(--link)}.opts button:disabled{cursor:default}
 .opts .sel{border-color:var(--link);box-shadow:inset 0 0 0 1.5px var(--link)}
 .opts .yes{border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}.opts .no{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
-.sol{border-top:1px solid var(--line);padding-top:14px;max-width:none;line-height:1.9}.good{color:var(--ok);font-weight:600}.bad{color:var(--red);font-weight:600}
+.sol{border-top:1px solid var(--line);padding:14px 0 4px;max-width:none;line-height:1.9}.qt,.sol{overflow-x:auto;overflow-y:hidden}.good{color:var(--ok);font-weight:600}.bad{color:var(--red);font-weight:600}
 input[type=text],select{min-height:46px;font:inherit;padding:8px 12px;border:1.5px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink);max-width:100%}
 label{display:grid;gap:4px;font-size:15px}
 .step{border:0;margin:0;padding:0;display:grid;gap:10px}.step legend{padding:0;margin-bottom:10px;font-weight:600}
@@ -95,7 +95,7 @@ label{display:grid;gap:4px;font-size:15px}
 <section class="band pink"><div class="in stackv"><h2>Study material</h2><div class="tiles">
 <a href="#assignments"><h3>Assignments</h3><span>Chapter-wise practice sheets</span></a><a href="#papers"><h3>Exam papers</h3><span>Past JEE Main and Advanced papers</span></a><a href="#lectures"><h3>Lectures</h3><span>Video lessons by chapter</span></a>
 <a href="#books"><h3>Books</h3><span>What to read, and for what</span></a><a href="#practice-test"><h3>Practice test</h3><span>JEE Main and Advanced mock tests</span></a><a href="#formula-sheets"><h3>Formula sheets</h3><span>Quick revision before a test</span></a></div></div></section>
-<section class="band"><div class="in stackv"><h2>Practise by chapter</h2><p class="soft">The 14 mathematics units of the JEE Main syllabus.</p><ul class="units" id="units"></ul></div></section>
+<section class="band"><div class="in stackv"><h2>Practise by chapter</h2><p class="soft">The 14 mathematics units of the JEE Main syllabus, and mathematical reasoning from the 2023 papers.</p><ul class="units" id="units"></ul></div></section>
 </div>
 <div data-v="question-bank" hidden><section class="band"><div class="in"><h2>Question bank</h2>
 <div class="filters"><label for="fu">Chapter<select id="fu"></select></label><label for="fl">Level<select id="fl"><option value="">All levels</option><option>Main</option><option>Advanced</option></select></label><label for="fs">Paper<select id="fs"></select></label><p id="count" class="soft" role="status"></p><button class="btn alt" id="clear">Clear my answers</button></div><div id="qs"></div></div></section></div>
