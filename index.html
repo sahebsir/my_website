@@ -118,7 +118,8 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const K=s=>window.katex?katex.renderToString(s,{throwOnError:false}):esc(s);
 const tx=s=>s.split('$').map((p,i)=>i%2?K(p):esc(p)).join('');
 const todo=t=>`<p class="todo">To add: ${t}</p>`,safe=u=>/^https:\/\//.test(u)?esc(u):'#home';
-const blank=()=>({ans:{},open:{},draft:{},unit:'',level:'',src:'',pick:[]});
+// The question bank opens on the first chapter in UNITS. `def` marks saved choices made since that default was set.
+const blank=()=>({def:1,ans:{},open:{},draft:{},unit:'0',level:'',src:'',pick:[]});
 let S=blank();const KEY='jee-maths-v1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const byId=id=>QUESTIONS.find(q=>q.id===id);
@@ -253,7 +254,7 @@ function route(){
 addEventListener('hashchange',route);addEventListener('pageshow',e=>{if(e.persisted)picker()});
 function start(d){
   try{d=d||JSON.parse(localStorage.getItem(KEY))}catch{}
-  if(d&&typeof d==='object')S={...blank(),...d};
+  if(d&&typeof d==='object'){S={...blank(),...d};if(!d.def&&!S.unit&&!S.src)S.unit='0'}
   potd();bank();picker();draw(+tp.value);route()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data);
