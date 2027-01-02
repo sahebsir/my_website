@@ -118,8 +118,8 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const K=s=>window.katex?katex.renderToString(s,{throwOnError:false}):esc(s);
 const tx=s=>s.split('$').map((p,i)=>i%2?K(p):esc(p)).join('');
 const todo=t=>`<p class="todo">To add: ${t}</p>`,safe=u=>/^https:\/\//.test(u)?esc(u):'#home';
-// The question bank opens on the first chapter in UNITS. `def` marks saved choices made since that default was set.
-const blank=()=>({def:1,ans:{},open:{},draft:{},unit:'0',level:'',src:'',pick:[]});
+// The question bank opens on the first chapter in UNITS. An empty `unit` means a full paper, across chapters, and only goes with a `src`.
+const blank=()=>({ans:{},open:{},draft:{},unit:'0',level:'',src:'',pick:[]});
 let S=blank();const KEY='jee-maths-v1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const byId=id=>QUESTIONS.find(q=>q.id===id);
@@ -140,6 +140,9 @@ function card(q,p){
 const day=()=>{const d=new Date;return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const potd=()=>$('potd').innerHTML=card(QUESTIONS[day()%QUESTIONS.length],'d-');
 function bank(){
+  if(!S.unit&&!S.src)S.unit='0';
+  const full=$('fu').querySelector('[value=""]');
+  if(S.unit)full?.remove();else if(!full)$('fu').insertAdjacentHTML('afterbegin','<option value="">Full paper</option>');
   $('fu').value=S.unit;$('fl').value=S.level;$('fs').value=S.src;
   const l=QUESTIONS.filter(q=>(S.unit===''||q.u===+S.unit)&&(!S.level||q.l===S.level)&&(!S.src||q.src===S.src));
   $('count').textContent=`${l.length} question${l.length===1?'':'s'}, ${l.filter(q=>has(S.ans[q.id])).length} attempted`;
@@ -162,7 +165,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{const c=e.target.closest('.q');if(!c)return;const id=c.dataset.q;S.draft[id]=e.target.value;save()});
 document.addEventListener('change',e=>{const m=e.target.closest('.menus select');if(!m)return;const n=+m.dataset.n,box=m.closest('#mocks,#papers').id;S.pick=[...S.pick.slice(0,n),...(m.value?[m.value]:[])];save();picker();$(box).querySelector(`select[data-n="${n}"]`).focus({preventScroll:true})});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.q input'))e.target.closest('.q').querySelector('[data-act=check]')?.click()});
-$('fu').innerHTML='<option value="">All chapters</option>'+UNITS.map((u,i)=>`<option value="${i}">${esc(u)}</option>`).join('');
+$('fu').innerHTML=UNITS.map((u,i)=>`<option value="${i}">${esc(u)}</option>`).join('');
 $('fu').onchange=e=>{S.unit=e.target.value;save();bank()};$('fl').onchange=e=>{S.level=e.target.value;save();bank()};
 const mockUrl=m=>'test.html?paper='+encodeURIComponent(m.id);
 const adv=s=>s.startsWith('JEE Advanced');
@@ -254,7 +257,7 @@ function route(){
 addEventListener('hashchange',route);addEventListener('pageshow',e=>{if(e.persisted)picker()});
 function start(d){
   try{d=d||JSON.parse(localStorage.getItem(KEY))}catch{}
-  if(d&&typeof d==='object'){S={...blank(),...d};if(!d.def&&!S.unit&&!S.src)S.unit='0'}
+  if(d&&typeof d==='object')S={...blank(),...d};
   potd();bank();picker();draw(+tp.value);route()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(start):start(hot?.data);
